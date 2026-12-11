@@ -239,6 +239,9 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   horizontal entre 320 y 1920 px: columna única en celular y, desde tablet, las materias de cada
   módulo en dos columnas y los avisos del resultado lado a lado; el área de carga usa todo el ancho
   del contenedor (máximo ~1024 px).
+  También MUST ajustarse en vertical: mientras se elige el archivo, la pantalla ocupa el alto
+  disponible sin scroll (el área de carga crece o se achica con el alto) y solo hay scroll en
+  pantallas muy bajas (menos de ~700 px) o con el resultado.
 - **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
   Revisar, Listo) con la etapa actual marcada y las completadas diferenciadas: paso 1 mientras se
   elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede

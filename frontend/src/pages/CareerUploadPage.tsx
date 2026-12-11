@@ -72,22 +72,22 @@ export function CareerUploadPage() {
         : ''
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <RainbowStripe />
       <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 py-8 text-left sm:px-6 sm:py-10 lg:px-8">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 text-left sm:px-6 sm:py-6 lg:px-8">
         {/* Región viva siempre presente: los lectores solo anuncian cambios de una que ya existía. */}
         <div role="status" aria-live="polite" className="sr-only">
           {announcement}
         </div>
 
         <p className="text-sm font-semibold text-ink">{careerUploadCopy.eyebrow(step)}</p>
-        <h1 className="mt-1 font-display text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">
+        <h1 className="mt-1 font-display text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
           {careerUploadCopy.titleLead}{' '}
           <span className="text-rose-deep">{careerUploadCopy.titleAccent}</span>
         </h1>
 
-        <div className="mt-5 max-w-2xl">
+        <div className="mt-3 max-w-2xl">
           <ProgressSteps current={step} />
         </div>
 
@@ -126,13 +126,13 @@ export function CareerUploadPage() {
           </section>
         ) : (
           <>
-            <p className="mt-6 max-w-2xl text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
+            <p className="mt-4 max-w-2xl text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
             {state.status === 'analyzing' ? (
               <div className="mt-6 rounded-2xl border border-control-border/40 bg-white p-4">
                 <AnalyzingStatus slow={state.slow} />
               </div>
             ) : (
-              <div className="mt-6 space-y-4">
+              <div className="mt-4 flex flex-1 flex-col gap-4">
                 {state.status === 'error' && (
                   <ErrorMessage
                     ref={errorBox}
@@ -153,14 +153,12 @@ export function CareerUploadPage() {
                     </div>
                   </>
                 )}
-                <div className="pt-4">
-                  <DownloadGuide />
-                </div>
+                <DownloadGuide />
               </div>
             )}
           </>
         )}
       </main>
-    </>
+    </div>
   )
 }

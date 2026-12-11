@@ -7,7 +7,7 @@ import { Logo } from './Logo'
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-control-border/40 bg-white">
-      <div className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           to="/"
           aria-label={careerUploadCopy.brandHome}

@@ -123,7 +123,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`cursor-pointer rounded-2xl border-2 border-dashed px-6 py-8 text-center sm:py-10 ${
+      className={`flex min-h-56 flex-1 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-6 text-center ${
         dragging
           ? 'border-rose-deep bg-white'
           : 'border-rainbow-celeste-border bg-rainbow-celeste-bg/30'
@@ -131,15 +131,15 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
     >
       <span
         aria-hidden="true"
-        className="mx-auto grid size-14 place-items-center rounded-2xl bg-rainbow-celeste-bg text-rainbow-celeste-text"
+        className="mx-auto grid size-12 place-items-center rounded-2xl bg-rainbow-celeste-bg text-rainbow-celeste-text"
       >
         <UploadIcon />
       </span>
-      <p className="mt-4 font-display text-lg font-bold text-rainbow-celeste-text sm:text-xl">
+      <p className="mt-3 font-display text-lg font-bold text-rainbow-celeste-text sm:text-xl">
         {dragging ? careerUploadCopy.dropActive : careerUploadCopy.dropzoneTitle}
       </p>
       <p className="mt-1 text-ink-soft">{careerUploadCopy.dropzoneText}</p>
-      <p className="mt-3">
+      <p className="mt-2">
         <span className="inline-flex rounded-full border border-rainbow-celeste-border bg-rainbow-celeste-bg px-3 py-1 text-sm font-semibold text-rainbow-celeste-text">
           {careerUploadCopy.dropzoneHint}
         </span>
@@ -148,7 +148,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
         ref={chooseButton}
         type="button"
         onClick={() => input.current?.click()}
-        className={`${secondaryButtonClass} mt-5`}
+        className={`${secondaryButtonClass} mt-4`}
       >
         {careerUploadCopy.chooseFile}
       </button>
@@ -163,7 +163,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       />
 
       {dropped.length > 1 && (
-        <div className="mt-6 border-t border-control-border/40 pt-4">
+        <div className="mt-4 w-full border-t border-control-border/40 pt-3">
           <p className="font-semibold text-ink">{careerUploadCopy.multipleDropped(dropped.length)}</p>
           <ul className="mt-3 flex flex-wrap justify-center gap-2">
             {dropped.map((file, index) => (
