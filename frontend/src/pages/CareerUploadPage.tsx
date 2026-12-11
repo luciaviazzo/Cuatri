@@ -75,7 +75,7 @@ export function CareerUploadPage() {
     <>
       <RainbowStripe />
       <SiteHeader />
-      <main className="mx-auto w-full max-w-2xl px-4 py-8 text-left sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-5xl px-4 py-8 text-left sm:px-6 sm:py-10 lg:px-8">
         {/* Región viva siempre presente: los lectores solo anuncian cambios de una que ya existía. */}
         <div role="status" aria-live="polite" className="sr-only">
           {announcement}
@@ -87,7 +87,7 @@ export function CareerUploadPage() {
           <span className="text-rose-deep">{careerUploadCopy.titleAccent}</span>
         </h1>
 
-        <div className="mt-5">
+        <div className="mt-5 max-w-2xl">
           <ProgressSteps current={step} />
         </div>
 
@@ -105,8 +105,10 @@ export function CareerUploadPage() {
               total={state.result.subjects.length}
               approved={countApproved(state.result.subjects)}
             />
-            <UndeterminedNote />
-            <ReviewNotice />
+            <div className="md:grid md:grid-cols-2 md:gap-4">
+              <UndeterminedNote />
+              <ReviewNotice />
+            </div>
             {groupByModule(state.result.subjects).map((group) => (
               <ModuleSection
                 key={group.name ?? '__sin_modulo__'}
@@ -115,7 +117,7 @@ export function CareerUploadPage() {
               />
             ))}
             {/* Barra fija abajo (desde tablet; en celular ocuparía demasiado alto): con 60 materias las acciones siguen a mano sin recorrer toda la lista. */}
-            <div className="mt-10 flex flex-col gap-3 sm:sticky sm:bottom-3 sm:flex-row sm:flex-wrap sm:rounded-xl sm:border sm:border-control-border/40 sm:bg-cream/95 sm:p-3">
+            <div className="mt-10 flex flex-col gap-3 sm:sticky sm:bottom-3 sm:flex-row sm:flex-wrap sm:rounded-xl sm:border sm:border-control-border/40 sm:bg-cream sm:p-3 sm:shadow-md">
               <PrimaryButton onClick={loadAnother}>{careerUploadCopy.loadAnother}</PrimaryButton>
               <ButtonLink to="/" variant="secondary">
                 {careerUploadCopy.backHome}
@@ -124,7 +126,7 @@ export function CareerUploadPage() {
           </section>
         ) : (
           <>
-            <p className="mt-6 text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
+            <p className="mt-6 max-w-2xl text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
             {state.status === 'analyzing' ? (
               <div className="mt-6 rounded-2xl border border-control-border/40 bg-white p-4">
                 <AnalyzingStatus slow={state.slow} />

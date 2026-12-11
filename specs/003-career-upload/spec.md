@@ -235,6 +235,10 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   visible del archivo elegido (ícono verde y nombre); barra de acciones fija abajo en el resultado
   desde tablet para no recorrer una lista larga; indicador visual de avance (aprobadas sobre el
   total) además del texto; avisos secundarios con menor peso visual que los datos.
+- **FR-028** (adaptación a la pantalla): el contenido MUST adaptarse al ancho disponible, sin scroll
+  horizontal entre 320 y 1920 px: columna única en celular y, desde tablet, las materias de cada
+  módulo en dos columnas y los avisos del resultado lado a lado; el área de carga usa todo el ancho
+  del contenedor (máximo ~1024 px).
 - **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
   Revisar, Listo) con la etapa actual marcada y las completadas diferenciadas: paso 1 mientras se
   elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede

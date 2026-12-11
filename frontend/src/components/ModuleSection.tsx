@@ -19,7 +19,7 @@ export function ModuleSection({ name, subjects }: ModuleSectionProps) {
       <h3 id={headingId} className="font-display text-xl font-bold break-words text-rose-deep">
         {label}
       </h3>
-      <ul className="mt-3 grid gap-3">
+      <ul className="mt-3 grid gap-3 md:grid-cols-2">
         {subjects.map((subject, index) => (
           <SubjectItem key={`${subject.code ?? subject.name}-${index}`} subject={subject} />
         ))}
