@@ -19,10 +19,6 @@ import { useWarmUp } from '../hooks/useWarmUp'
 import { countApproved, groupByModule } from '../utils/groupByModule'
 import { careerUploadCopy } from './careerUploadCopy'
 
-const HAZE = `linear-gradient(to bottom, ${['rosa', 'durazno', 'amarillo', 'verde', 'celeste', 'violeta']
-  .map((name) => `var(--color-rainbow-${name}-bg)`)
-  .join(', ')}, transparent)`
-
 /** Pantalla "Cargá tu carrera": subir el plan, analizarlo y revisar las materias detectadas. */
 export function CareerUploadPage() {
   const { state, selectFile, analyze, retry, reset } = usePlanExtraction()
@@ -78,16 +74,8 @@ export function CareerUploadPage() {
   return (
     <>
       <RainbowStripe />
-      <div className="relative">
-        {/* Neblina arcoíris del home: solo detrás del encabezado, se desvanece antes del contenido. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-36"
-          style={{ background: HAZE }}
-        />
-        <SiteHeader />
-      </div>
-      <main className="relative mx-auto w-full max-w-2xl px-4 py-8 text-left sm:px-6 sm:py-10">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-2xl px-4 py-8 text-left sm:px-6 sm:py-10">
         {/* Región viva siempre presente: los lectores solo anuncian cambios de una que ya existía. */}
         <div role="status" aria-live="polite" className="sr-only">
           {announcement}

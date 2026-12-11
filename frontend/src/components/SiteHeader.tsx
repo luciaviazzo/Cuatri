@@ -6,7 +6,7 @@ import { Logo } from './Logo'
 /** Encabezado de las pantallas internas: marca (lleva al inicio) y enlace "← Volver". */
 export function SiteHeader() {
   return (
-    <header className="relative">
+    <header className="border-b border-control-border/40 bg-white">
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           to="/"
