@@ -115,7 +115,10 @@ frontend/src/
 │   ├── SubjectItem.tsx
 │   ├── UndeterminedNote.tsx
 │   ├── ReviewNotice.tsx
-│   └── ErrorMessage.tsx
+│   ├── ErrorMessage.tsx
+│   ├── SiteHeader.tsx             # rediseño: logo, nombre y "← Volver"
+│   ├── ProgressSteps.tsx          # rediseño: "Paso N de 3" con las tres etapas
+│   └── DownloadGuide.tsx          # rediseño: guía de descarga del SIU Guaraní
 ├── pages/
 │   ├── CareerUploadPage.tsx
 │   ├── careerUploadCopy.ts         # textos exactos

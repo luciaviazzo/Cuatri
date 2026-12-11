@@ -16,9 +16,9 @@ export function ResultSummary({ info, total, approved }: ResultSummaryProps) {
   ].filter((entry): entry is [string, string] => entry[1] !== null)
 
   return (
-    <div className="mt-4 text-center">
+    <div className="mt-4">
       {entries.length > 0 && (
-        <dl className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-ink-soft">
+        <dl className="flex flex-wrap gap-x-6 gap-y-1 text-ink-soft">
           {entries.map(([label, value]) => (
             <div key={label} className="flex gap-2">
               <dt className="font-semibold">{label}</dt>

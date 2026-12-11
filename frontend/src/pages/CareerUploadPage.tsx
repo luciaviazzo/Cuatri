@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { AnalyzingStatus } from '../components/AnalyzingStatus'
 import { ButtonLink } from '../components/ButtonLink'
+import { DownloadGuide } from '../components/DownloadGuide'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { FileDropzone, type FileDropzoneHandle } from '../components/FileDropzone'
 import { ModuleSection } from '../components/ModuleSection'
 import { PrimaryButton } from '../components/PrimaryButton'
+import { ProgressSteps } from '../components/ProgressSteps'
 import { RainbowStripe } from '../components/RainbowStripe'
 import { ResultSummary } from '../components/ResultSummary'
 import { ReviewNotice } from '../components/ReviewNotice'
 import { SelectedFile } from '../components/SelectedFile'
+import { SiteHeader } from '../components/SiteHeader'
 import { UndeterminedNote } from '../components/UndeterminedNote'
 import { usePlanExtraction } from '../hooks/usePlanExtraction'
 import { useBlockWindowDrop } from '../hooks/useBlockWindowDrop'
@@ -53,6 +56,9 @@ export function CareerUploadPage() {
     reset()
   }
 
+  const reviewing = state.status === 'success'
+  const step = reviewing ? 2 : 1
+
   const announcement =
     state.status === 'analyzing'
       ? state.slow
@@ -68,18 +74,24 @@ export function CareerUploadPage() {
   return (
     <>
       <RainbowStripe />
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 text-center sm:px-6 sm:py-12">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-2xl px-4 py-8 text-left sm:px-6 sm:py-10">
         {/* Región viva siempre presente: los lectores solo anuncian cambios de una que ya existía. */}
         <div role="status" aria-live="polite" className="sr-only">
           {announcement}
         </div>
 
-        <h1 className="font-display text-3xl leading-tight font-extrabold text-ink sm:text-5xl">
+        <p className="text-sm font-semibold text-ink-soft">{careerUploadCopy.eyebrow(step)}</p>
+        <h1 className="mt-1 font-display text-3xl leading-tight font-extrabold text-rose-deep sm:text-4xl">
           {careerUploadCopy.title}
         </h1>
 
-        {state.status === 'success' ? (
-          <section className="mt-6">
+        <div className="mt-5">
+          <ProgressSteps current={step} />
+        </div>
+
+        {reviewing ? (
+          <section className="mt-8">
             <h2
               ref={resultTitle}
               tabIndex={-1}
@@ -101,7 +113,7 @@ export function CareerUploadPage() {
                 subjects={group.subjects}
               />
             ))}
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               <PrimaryButton onClick={loadAnother}>{careerUploadCopy.loadAnother}</PrimaryButton>
               <ButtonLink to="/" variant="secondary">
                 {careerUploadCopy.backHome}
@@ -110,13 +122,13 @@ export function CareerUploadPage() {
           </section>
         ) : (
           <>
-            <p className="mx-auto mt-4 max-w-xl text-base text-ink-soft sm:text-lg">
-              {careerUploadCopy.intro}
-            </p>
+            <p className="mt-6 text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
             {state.status === 'analyzing' ? (
-              <AnalyzingStatus slow={state.slow} />
+              <div className="mt-6 rounded-2xl border border-control-border/40 bg-white p-4">
+                <AnalyzingStatus slow={state.slow} />
+              </div>
             ) : (
-              <div className="mt-6 space-y-4 sm:mt-8">
+              <div className="mt-6 space-y-4">
                 {state.status === 'error' && (
                   <ErrorMessage
                     ref={errorBox}
@@ -135,6 +147,9 @@ export function CareerUploadPage() {
                     </PrimaryButton>
                   </>
                 )}
+                <div className="pt-4">
+                  <DownloadGuide />
+                </div>
               </div>
             )}
           </>

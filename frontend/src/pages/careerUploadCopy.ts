@@ -5,11 +5,34 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 /** Textos de la pantalla "Cargá tu carrera" (specs/003-career-upload/contracts/ui-contract.md). */
 export const careerUploadCopy = {
   title: 'Cargá tu carrera',
-  intro:
-    'Subí el reporte «Plan de estudios» que descargás desde el sistema de la facultad (SIU Guaraní). Aceptamos PDF y Excel (.xls) de hasta 10 MB.',
-  dropzoneTitle: 'Arrastrá tu archivo acá',
-  dropzoneOr: 'o',
+  intro: 'Subí el reporte «Plan de estudios» de la facultad y Cuatri detecta tus materias.',
+  eyebrow: (step: number) => `Paso ${step} de 3`,
+  stagesLabel: 'Etapas',
+  stages: ['Subir plan', 'Revisar', 'Listo'],
+  stageDone: ' (completada)',
+  brandHome: 'Cuatri, ir al inicio',
+  back: 'Volver',
+  dropzoneTitle: 'Subí tu plan de estudios',
+  dropzoneText: 'Arrastrá el archivo acá o elegilo desde tu dispositivo',
+  dropzoneHint: 'PDF o Excel (.xls) · hasta 10 MB',
   chooseFile: 'Elegir archivo',
+  guide: {
+    title: '¿Cómo descargo el reporte desde el SIU Guaraní?',
+    steps: [
+      {
+        title: 'Entrá al SIU Guaraní',
+        text: 'Iniciá sesión con tu usuario y contraseña de la facultad.',
+      },
+      {
+        title: 'Andá a Reportes → Plan de estudios',
+        text: 'En el menú principal encontrás la sección Reportes. Dentro, elegí Plan de estudios.',
+      },
+      {
+        title: 'Descargá el reporte',
+        text: 'Usá el botón de descarga y elegí PDF o Excel (.xls). Si no hay botón, imprimí la página como PDF desde el navegador.',
+      },
+    ],
+  },
   dropActive: 'Soltá el archivo acá',
   changeFile: 'Cambiar archivo',
   analyze: 'Analizar mi plan',

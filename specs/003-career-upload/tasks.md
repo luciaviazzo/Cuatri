@@ -179,6 +179,14 @@ description: "Tareas para cargar la carrera (subir el plan y revisar las materia
 
 ---
 
+## Phase 8: Rediseño visual (encabezado, etapas, área celeste y guía del SIU)
+
+- [x] T064 Spec/plan/contrato actualizados primero (FR-023 a FR-026, escenarios 11–12) y textos nuevos en `careerUploadCopy.ts`
+- [x] T065 `SiteHeader`, `ProgressSteps` y `DownloadGuide` con sus tests; `Logo` con tamaño y modo decorativo
+- [x] T066 `FileDropzone` rediseñado (área celeste, ícono, chip de formatos, clic en toda el área) y `CareerUploadPage` integrada
+- [x] T067 Tests existentes actualizados con permiso explícito del usuario (Principio VII) + par de contraste del relleno del área + test de clic en el área
+- [x] T068 Verificado en Edge real a 320, 390 y 1280 px: sin scroll horizontal, captura revisada contra la referencia; 344 tests, lint, tsc y build OK
+
 ## Notas de implementación
 
 - **react-router**: `npm` instaló la 7.18.x (la etiqueta estable); expone `BrowserRouter`, `Routes`, `Route`, `Link`, `useNavigate` y `MemoryRouter` como se esperaba (T001).

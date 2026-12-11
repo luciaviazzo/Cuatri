@@ -4,6 +4,7 @@ import {
   useState,
   type ChangeEvent,
   type DragEvent,
+  type MouseEvent,
   type Ref,
 } from 'react'
 import { careerUploadCopy } from '../pages/careerUploadCopy'
@@ -21,9 +22,29 @@ interface FileDropzoneProps {
 
 const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files')
 
+function UploadIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-7"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 16V5" />
+      <path d="m7 9 5-5 5 5" />
+      <path d="M5 20h14" />
+    </svg>
+  )
+}
+
 /**
- * Área de carga: botón "Elegir archivo" y, como comodidad adicional, arrastrar y soltar. Todo lo
- * que se puede hacer arrastrando se puede hacer con el botón y con teclado.
+ * Área de carga: se puede tocar en cualquier punto o usar el botón "Elegir archivo" y, como
+ * comodidad adicional, arrastrar y soltar. Todo lo que se hace arrastrando se hace con el botón y
+ * con teclado.
  */
 export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
   const input = useRef<HTMLInputElement>(null)
@@ -50,6 +71,12 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       setDropped([])
       onFileSelected(file)
     }
+  }
+
+  // Tocar cualquier punto del área abre el selector (los controles de adentro hacen lo suyo).
+  const handleAreaClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button, input, a')) return
+    input.current?.click()
   }
 
   const handleDragEnter = (event: DragEvent) => {
@@ -91,23 +118,37 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
 
   return (
     <div
+      onClick={handleAreaClick}
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`rounded-2xl border-2 border-dashed bg-white px-6 py-8 text-center sm:py-10 ${
-        dragging ? 'border-rose-deep' : 'border-control-border'
+      className={`cursor-pointer rounded-2xl border-2 border-dashed px-6 py-8 text-center sm:py-10 ${
+        dragging
+          ? 'border-rose-deep bg-white'
+          : 'border-rainbow-celeste-border bg-rainbow-celeste-bg/30'
       }`}
     >
-      <p className="font-display text-lg font-bold text-ink sm:text-xl">
+      <span
+        aria-hidden="true"
+        className="mx-auto grid size-14 place-items-center rounded-2xl bg-rainbow-celeste-bg text-rainbow-celeste-text"
+      >
+        <UploadIcon />
+      </span>
+      <p className="mt-4 font-display text-lg font-bold text-rainbow-celeste-text sm:text-xl">
         {dragging ? careerUploadCopy.dropActive : careerUploadCopy.dropzoneTitle}
       </p>
-      <p className="my-3 text-ink-soft">{careerUploadCopy.dropzoneOr}</p>
+      <p className="mt-1 text-ink-soft">{careerUploadCopy.dropzoneText}</p>
+      <p className="mt-3">
+        <span className="inline-flex rounded-full border border-rainbow-celeste-border bg-rainbow-celeste-bg px-3 py-1 text-sm font-semibold text-rainbow-celeste-text">
+          {careerUploadCopy.dropzoneHint}
+        </span>
+      </p>
       <button
         ref={chooseButton}
         type="button"
         onClick={() => input.current?.click()}
-        className={secondaryButtonClass}
+        className={`${secondaryButtonClass} mt-5`}
       >
         {careerUploadCopy.chooseFile}
       </button>
@@ -122,7 +163,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       />
 
       {dropped.length > 1 && (
-        <div className="mt-6 border-t border-control-border pt-4">
+        <div className="mt-6 border-t border-control-border/40 pt-4">
           <p className="font-semibold text-ink">{careerUploadCopy.multipleDropped(dropped.length)}</p>
           <ul className="mt-3 flex flex-wrap justify-center gap-2">
             {dropped.map((file, index) => (
@@ -130,7 +171,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
                 <button
                   type="button"
                   onClick={() => choose(file)}
-                  className="cursor-pointer rounded-lg border border-control-border bg-cream px-3 py-2 font-semibold text-rose-deep underline underline-offset-4"
+                  className="cursor-pointer rounded-lg border border-control-border bg-white px-3 py-2 font-semibold text-rose-deep underline underline-offset-4"
                 >
                   {file.name}
                 </button>

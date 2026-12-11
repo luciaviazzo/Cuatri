@@ -29,10 +29,11 @@ con sus datos y con lo que falta marcado como "sin determinar".
 
 1. **Given** el inicio, **When** la persona toca "+ Cargar mi primera carrera", **Then** llega a la
    pantalla de carga (ya no aparece el aviso de "próximamente").
-2. **Given** la pantalla de carga, **When** la persona la mira, **Then** ve el título "Cargá tu
-   carrera", una explicación corta de qué archivo subir y dónde conseguirlo (el PDF o Excel del plan
-   de estudios que se descarga desde el sistema de la facultad), los formatos aceptados (PDF y Excel
-   .xls) y el tamaño máximo (10 MB).
+2. **Given** la pantalla de carga, **When** la persona la mira, **Then** ve un encabezado con el
+   logo y el nombre de Cuatri y un enlace "← Volver"; "Paso 1 de 3" con el indicador de etapas
+   (Subir plan, Revisar, Listo); el título "Cargá tu carrera"; una explicación corta; el área de
+   carga con los formatos aceptados (PDF y Excel .xls) y el tamaño máximo (10 MB); y una guía
+   "¿Cómo descargo el reporte desde el SIU Guaraní?" con tres pasos numerados.
 3. **Given** la pantalla de carga, **When** la persona toca "Elegir archivo" y selecciona un archivo,
    **Then** se muestran su nombre y su tamaño, y aparece el botón para empezar el análisis; antes de
    empezar puede elegir otro archivo y el anterior se reemplaza.
@@ -55,6 +56,11 @@ con sus datos y con lo que falta marcado como "sin determinar".
    para revisar y todavía no se guarda: si sale o recarga, tiene que volver a subir el archivo.
 10. **Given** un resultado, **When** la persona llega al final, **Then** encuentra las acciones
     "Cargar otro archivo" (vuelve a elegir un archivo desde cero) y "Volver al inicio".
+11. **Given** un resultado en pantalla, **When** la persona mira el indicador de etapas, **Then**
+    figura "Paso 2 de 3" con "Revisar" como etapa actual y "Subir plan" como completada; mientras se
+    elige o analiza el archivo, o ante un error, la etapa actual es "Subir plan" (paso 1 de 3).
+12. **Given** cualquier estado de la pantalla, **When** la persona toca el logo con el nombre o
+    "← Volver" del encabezado, **Then** vuelve al inicio.
 
 ---
 
@@ -172,8 +178,8 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
 - **FR-001**: El botón "+ Cargar mi primera carrera" del inicio MUST llevar a esta pantalla en vez
   de mostrar el aviso de "próximamente".
 - **FR-002**: La pantalla MUST mostrar el título "Cargá tu carrera", una explicación corta de qué
-  archivo subir y dónde conseguirlo, los formatos aceptados (PDF y Excel .xls) y el tamaño máximo
-  (10 MB).
+  archivo subir, y dentro del área de carga los formatos aceptados (PDF y Excel .xls) y el tamaño
+  máximo (10 MB).
 - **FR-003**: La pantalla MUST permitir elegir el archivo con un botón "Elegir archivo" o
   arrastrándolo sobre el área de carga, de a un archivo por vez.
 - **FR-004**: La pantalla MUST mostrar el nombre y el tamaño del archivo elegido y un botón para
@@ -219,6 +225,20 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   lectores de pantalla, y el foco MUST pasar al resultado o al mensaje de error cuando aparecen.
 - **FR-022**: Todo texto MUST cumplir el contraste AA, usar solo los colores y las tipografías de
   la guía de estilo de Cuatri y estar en español rioplatense (con voseo).
+
+- **FR-023**: La pantalla MUST mostrar un encabezado con el logo y el nombre de Cuatri (que llevan
+  al inicio) y un enlace "← Volver" al inicio, en todos sus estados.
+- **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
+  Revisar, Listo) con la etapa actual marcada y las completadas diferenciadas: paso 1 mientras se
+  elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede
+  alcanzar (se habilita con la feature de confirmación).
+- **FR-025**: Mientras se elige el archivo (antes de analizar o tras un error), la pantalla MUST
+  mostrar la guía "¿Cómo descargo el reporte desde el SIU Guaraní?" con tres pasos numerados de color
+  pastel distinto: entrar al SIU Guaraní, ir a Reportes → Plan de estudios y descargar el reporte
+  (en PDF o Excel). La guía no se muestra durante el análisis ni con el resultado.
+- **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
+  además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
+  máximo aceptados.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -268,7 +288,14 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   "próximamente" del botón principal del inicio (feature 002).
 - El archivo y el resultado viven solo en la pantalla mientras está abierta; nada se guarda ni se
   conserva en el dispositivo.
-- Se reutiliza la guía de estilo y el estilo visual del inicio; solo modo claro.
+- Se reutiliza la guía de estilo y el estilo visual del inicio; solo modo claro. El diseño de la
+  pantalla (encabezado, etapas, área de carga celeste y guía de descarga) se inspira en un diseño de
+  referencia del usuario y no lo copia al pie de la letra.
+- Los pasos de la guía de descarga provienen del diseño de referencia del usuario (menú
+  "Reportes → Plan de estudios" del SIU Guaraní) y no se verificaron contra el sistema de la
+  facultad; se ajustaron para mencionar también el Excel. Si el menú cambia, se actualiza el texto.
+- La etapa "Listo" del indicador es un marcador del flujo completo: hoy no es alcanzable porque
+  confirmar y guardar la carrera están fuera de alcance.
 - "Volver al inicio" lleva a la pantalla de inicio.
 - Fuera de alcance: guardar la carrera, corregir o completar los datos del resultado, confirmar el
   plan, marcar materias aprobadas, filtrar módulos de otras propuestas, generar opciones de cursada,

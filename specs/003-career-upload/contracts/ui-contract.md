@@ -1,5 +1,9 @@
 # Contrato de interfaz: Cargar la carrera
 
+> **Rediseño (2026-11-21)**: se agregan encabezado con "← Volver", "Paso N de 3" con indicador de etapas,
+> área de carga celeste con ícono y la guía de descarga (FR-023 a FR-026). Los textos nuevos están en la
+> sección "Textos del rediseño" al final; donde difieren de las tablas de arriba, rigen los nuevos.
+
 > Documento de **diseño** de la pantalla (textos, estados, estructura, foco y responsive). Los textos
 > son propuesta del asistente (Q-03), en español rioplatense.
 
@@ -93,3 +97,25 @@ botón y con teclado.
 - Chips: optativa en violeta, aprobada en verde, "Sin estado" neutro.
 - Sin animaciones necesarias; el spinner de carga es decorativo y se detiene con
   `prefers-reduced-motion`.
+
+## Textos del rediseño
+
+| Elemento | Texto |
+|----------|-------|
+| Encabezado | logo + `Cuatri` (enlace al inicio) · `← Volver` (enlace al inicio) |
+| Eyebrow | `Paso 1 de 3` / `Paso 2 de 3` |
+| Etapas | `Subir plan` · `Revisar` · `Listo` |
+| Explicación | `Subí el reporte «Plan de estudios» de la facultad y Cuatri detecta tus materias.` |
+| Área de carga, título | `Subí tu plan de estudios` (al arrastrar: `Soltá el archivo acá`) |
+| Área de carga, texto | `Arrastrá el archivo acá o elegilo desde tu dispositivo` |
+| Área de carga, etiqueta | `PDF o Excel (.xls) · hasta 10 MB` |
+| Botón | `Elegir archivo` |
+| Guía, título (`h2`) | `¿Cómo descargo el reporte desde el SIU Guaraní?` |
+| Guía, paso 1 | `Entrá al SIU Guaraní` — `Iniciá sesión con tu usuario y contraseña de la facultad.` |
+| Guía, paso 2 | `Andá a Reportes → Plan de estudios` — `En el menú principal encontrás la sección Reportes. Dentro, elegí Plan de estudios.` |
+| Guía, paso 3 | `Descargá el reporte` — `Usá el botón de descarga y elegí PDF o Excel (.xls). Si no hay botón, imprimí la página como PDF desde el navegador.` |
+
+Estructura: `header` (logo/nombre y "← Volver") → `main` con eyebrow, `h1`, indicador de etapas
+(`ol` con `aria-current="step"`), explicación, área de carga y, solo mientras se elige el archivo, la
+guía (`section` con `h2` y `ol` de tres pasos). Con el resultado, la guía y el área de carga se
+reemplazan por el resultado y el indicador pasa al paso 2.

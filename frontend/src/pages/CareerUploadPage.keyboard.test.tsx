@@ -37,9 +37,13 @@ beforeEach(() => {
 })
 
 describe('CareerUploadPage: teclado y foco', () => {
-  it('el primer Tab llega a "Elegir archivo"', async () => {
+  it('el encabezado va primero en el orden de Tab y después "Elegir archivo"', async () => {
     const user = userEvent.setup()
     renderPage()
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Cuatri, ir al inicio' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('link', { name: /Volver/ })).toHaveFocus()
     await user.tab()
     expect(screen.getByRole('button', { name: 'Elegir archivo' })).toHaveFocus()
   })

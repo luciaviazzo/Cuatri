@@ -20,10 +20,10 @@ export function ErrorMessage({ code, canRetry, onChooseOther, onRetry, ref }: Er
       ref={ref}
       role="alert"
       tabIndex={-1}
-      className="rounded-xl border border-rainbow-rosa-border bg-rainbow-rosa-bg px-4 py-4 text-center text-rainbow-rosa-text"
+      className="rounded-xl border border-rainbow-rosa-border bg-rainbow-rosa-bg px-4 py-4 text-left text-rainbow-rosa-text"
     >
       <p className="text-base font-semibold sm:text-lg">{careerUploadCopy.errors[code]}</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-3">
+      <div className="mt-4 flex flex-wrap gap-3">
         {canRetry && <PrimaryButton onClick={onRetry}>{careerUploadCopy.retry}</PrimaryButton>}
         <button type="button" onClick={onChooseOther} className={secondaryButtonClass}>
           {careerUploadCopy.chooseOther}

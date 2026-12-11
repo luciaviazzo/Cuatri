@@ -46,10 +46,9 @@ describe('CareerUploadPage: antes de elegir el archivo', () => {
   it('muestra el título, la explicación con formatos y tamaño máximo y el área de carga', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
-    const intro = screen.getByText(/Subí el reporte/).textContent ?? ''
-    expect(intro).toContain('PDF')
-    expect(intro).toContain('Excel (.xls)')
-    expect(intro).toContain('10 MB')
+    expect(screen.getByText(/Subí el reporte/)).toBeInTheDocument()
+    expect(screen.getByText(/PDF o Excel \(\.xls\) · hasta 10 MB/)).toBeInTheDocument()
+    expect(screen.getByText('Paso 1 de 3')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Elegir archivo' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Analizar mi plan' })).not.toBeInTheDocument()
   })
@@ -108,7 +107,8 @@ describe('CareerUploadPage: resultado', () => {
       expect(within(region).getAllByRole('listitem')).toHaveLength(group.subjects.length)
     }
     expect(screen.getByRole('region', { name: /Diplomatura/ })).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')).toHaveLength(sample.subjects.length)
+    // + las 3 etapas del indicador de progreso
+    expect(screen.getAllByRole('listitem')).toHaveLength(sample.subjects.length + 3)
   })
 
   it('muestra los datos de cada materia, con optativas y estados', async () => {

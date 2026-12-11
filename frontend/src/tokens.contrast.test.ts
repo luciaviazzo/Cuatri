@@ -85,3 +85,24 @@ describe('tokens de la guía de estilo', () => {
     expect(contrast(tokens['lavender'], tokens['cream'])).toBeLessThan(3)
   })
 })
+
+describe('área de carga (celeste al 30 % sobre el fondo)', () => {
+  const mix = (top: string, bottom: string, alpha: number) =>
+    '#' +
+    [1, 3, 5]
+      .map((i) => {
+        const t = parseInt(top.slice(i, i + 2), 16)
+        const b = parseInt(bottom.slice(i, i + 2), 16)
+        return Math.round(t * alpha + b * (1 - alpha)).toString(16).padStart(2, '0')
+      })
+      .join('')
+
+  const fill = mix(tokens['rainbow-celeste-bg'], tokens['cream'], 0.3)
+
+  it.each([
+    ['texto secundario', 'ink-soft'],
+    ['título celeste oscuro', 'rainbow-celeste-text'],
+  ])('%s sobre el relleno cumple AA', (_name, token) => {
+    expect(contrast(tokens[token], fill)).toBeGreaterThanOrEqual(4.5)
+  })
+})
