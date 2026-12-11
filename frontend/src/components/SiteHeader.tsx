@@ -6,8 +6,8 @@ import { Logo } from './Logo'
 /** Encabezado de las pantallas internas: marca (lleva al inicio) y enlace "← Volver". */
 export function SiteHeader() {
   return (
-    <header className="border-b border-control-border/40 bg-white">
-      <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="relative">
+      <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           to="/"
           aria-label={careerUploadCopy.brandHome}
@@ -18,7 +18,7 @@ export function SiteHeader() {
             {homeCopy.brand}
           </span>
         </Link>
-        <Link to="/" className="rounded-lg text-sm font-semibold text-ink-soft hover:text-rose-deep">
+        <Link to="/" className="rounded-lg text-sm font-semibold text-ink hover:text-rose-deep">
           <span aria-hidden="true">← </span>
           {careerUploadCopy.back}
         </Link>

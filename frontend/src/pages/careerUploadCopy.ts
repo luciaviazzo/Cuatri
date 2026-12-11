@@ -5,6 +5,8 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 /** Textos de la pantalla "Cargá tu carrera" (specs/003-career-upload/contracts/ui-contract.md). */
 export const careerUploadCopy = {
   title: 'Cargá tu carrera',
+  titleLead: 'Cargá tu',
+  titleAccent: 'carrera',
   intro: 'Subí el reporte «Plan de estudios» de la facultad y Cuatri detecta tus materias.',
   eyebrow: (step: number) => `Paso ${step} de 3`,
   stagesLabel: 'Etapas',
