@@ -14,7 +14,7 @@ export function SiteHeader() {
           className="flex items-center gap-3 rounded-lg"
         >
           <Logo size={36} decorative />
-          <span aria-hidden="true" className="font-display text-xl font-bold text-rose-deep">
+          <span aria-hidden="true" className="font-display text-lg font-bold text-rose-deep">
             {homeCopy.brand}
           </span>
         </Link>

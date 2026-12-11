@@ -80,7 +80,7 @@ export function DownloadGuide() {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-2xl border border-rainbow-amarillo-border bg-rainbow-amarillo-bg px-5 py-3 text-left font-display text-base font-bold text-rainbow-amarillo-text hover:brightness-95 sm:text-lg"
+        className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-2xl border border-rainbow-amarillo-border bg-rainbow-amarillo-bg px-5 py-3 text-left font-display text-sm font-bold text-rainbow-amarillo-text hover:brightness-95 sm:text-base"
       >
         <InfoIcon />
         <span>{title}</span>

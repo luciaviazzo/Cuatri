@@ -57,7 +57,7 @@ describe('CareerUploadPage: teclado y foco', () => {
     await user.tab({ shift: true })
     expect(screen.getByRole('button', { name: 'Cambiar archivo' })).toHaveFocus()
     await user.tab({ shift: true })
-    expect(screen.getByRole('button', { name: 'Elegir archivo' })).toHaveFocus()
+    expect(screen.getByRole('link', { name: /Volver/ })).toHaveFocus()
     await user.tab()
     expect(screen.getByRole('button', { name: 'Cambiar archivo' })).toHaveFocus()
     await user.tab()

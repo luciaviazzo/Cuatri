@@ -53,6 +53,16 @@ describe('CareerUploadPage: antes de elegir el archivo', () => {
     expect(screen.queryByRole('button', { name: 'Analizar mi plan' })).not.toBeInTheDocument()
   })
 
+  it('con un archivo elegido ya no ofrece subir: queda "Cambiar archivo" y se puede volver a elegir', async () => {
+    const { container } = renderPage()
+    await userEvent.upload(fileInput(container), planFile())
+    expect(screen.queryByRole('button', { name: 'Elegir archivo' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Subí tu plan de estudios')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cambiar archivo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Analizar mi plan' })).toBeInTheDocument()
+    expect(fileInput(container)).toBeInTheDocument()
+  })
+
   it('despierta al backend una vez al entrar', () => {
     renderPage()
     expect(warmUpMock).toHaveBeenCalledTimes(1)

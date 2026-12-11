@@ -23,7 +23,7 @@ function StatusChip({ status }: { status: Estado | null }) {
 /** Una materia detectada: código, nombre, créditos y chips de optativa y de estado. */
 export function SubjectItem({ subject }: { subject: Materia }) {
   return (
-    <li className="rounded-xl border border-control-border bg-white px-4 py-3 text-left sm:flex sm:items-center sm:justify-between sm:gap-4">
+    <li className="rounded-xl border border-control-border bg-white px-4 py-3 text-left text-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
         <p className="break-words text-ink">
           <span className="mr-2 text-sm text-ink-soft tabular-nums">

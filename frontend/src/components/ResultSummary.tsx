@@ -27,7 +27,7 @@ export function ResultSummary({ info, total, approved }: ResultSummaryProps) {
           ))}
         </dl>
       )}
-      <p className="mt-2 font-display text-lg font-bold text-ink">
+      <p className="mt-2 font-display text-base font-bold text-ink">
         {careerUploadCopy.found(total, approved)}
       </p>
       {/* Refuerzo visual del avance; el dato ya está en el texto de arriba. */}

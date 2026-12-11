@@ -82,7 +82,7 @@ export function CareerUploadPage() {
         </div>
 
         <p className="text-sm font-semibold text-ink">{careerUploadCopy.eyebrow(step)}</p>
-        <h1 className="mt-1 font-display text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-1 font-display text-2xl leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">
           {careerUploadCopy.titleLead}{' '}
           <span className="text-rose-deep">{careerUploadCopy.titleAccent}</span>
         </h1>
@@ -96,7 +96,7 @@ export function CareerUploadPage() {
             <h2
               ref={resultTitle}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-rose-deep focus:outline-none"
+              className="font-display text-xl font-bold text-rose-deep focus:outline-none"
             >
               {careerUploadCopy.resultTitle}
             </h2>
@@ -126,7 +126,7 @@ export function CareerUploadPage() {
           </section>
         ) : (
           <>
-            <p className="mt-4 max-w-2xl text-base text-ink-soft sm:text-lg">{careerUploadCopy.intro}</p>
+            <p className="mt-4 max-w-2xl text-sm text-ink-soft sm:text-base">{careerUploadCopy.intro}</p>
             {state.status === 'analyzing' ? (
               <div className="mt-6 rounded-2xl border border-control-border/40 bg-white p-4">
                 <AnalyzingStatus slow={state.slow} />
@@ -142,16 +142,21 @@ export function CareerUploadPage() {
                     onRetry={retry}
                   />
                 )}
-                <FileDropzone ref={dropzone} onFileSelected={selectFile} />
+                {/* Con un archivo elegido se oculta el área de carga: queda "Cambiar archivo". */}
+                <FileDropzone
+                  ref={dropzone}
+                  onFileSelected={selectFile}
+                  compact={state.status === 'selected'}
+                />
                 {state.status === 'selected' && (
-                  <>
+                  <div className="flex flex-1 flex-col justify-center gap-4 rounded-2xl border-2 border-rainbow-verde-border bg-rainbow-verde-bg/30 p-5 sm:p-8">
                     <SelectedFile file={state.file} onChange={() => dropzone.current?.openPicker()} />
-                    <div className="flex flex-col sm:flex-row">
+                    <div className="flex flex-col sm:flex-row sm:justify-center">
                       <PrimaryButton ref={analyzeButton} onClick={analyze}>
                         {careerUploadCopy.analyze}
                       </PrimaryButton>
                     </div>
-                  </>
+                  </div>
                 )}
                 <DownloadGuide />
               </div>

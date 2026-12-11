@@ -18,6 +18,8 @@ export interface FileDropzoneHandle {
 interface FileDropzoneProps {
   onFileSelected: (file: File) => void
   ref?: Ref<FileDropzoneHandle>
+  /** Con un archivo ya elegido solo queda el selector oculto: "Cambiar archivo" lo abre. */
+  compact?: boolean
 }
 
 const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files')
@@ -46,7 +48,7 @@ function UploadIcon() {
  * comodidad adicional, arrastrar y soltar. Todo lo que se hace arrastrando se hace con el botón y
  * con teclado.
  */
-export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
+export function FileDropzone({ onFileSelected, ref, compact = false }: FileDropzoneProps) {
   const input = useRef<HTMLInputElement>(null)
   const chooseButton = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -116,6 +118,20 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
     onFileSelected(file)
   }
 
+  const fileInput = (
+    <input
+      ref={input}
+      type="file"
+      accept=".pdf,.xls,application/pdf,application/vnd.ms-excel"
+      onChange={handleChange}
+      className="sr-only"
+      tabIndex={-1}
+      aria-hidden="true"
+    />
+  )
+
+  if (compact) return fileInput
+
   return (
     <div
       onClick={handleAreaClick}
@@ -135,10 +151,10 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       >
         <UploadIcon />
       </span>
-      <p className="mt-3 font-display text-lg font-bold text-rainbow-celeste-text sm:text-xl">
+      <p className="mt-3 font-display text-base font-bold text-rainbow-celeste-text sm:text-lg">
         {dragging ? careerUploadCopy.dropActive : careerUploadCopy.dropzoneTitle}
       </p>
-      <p className="mt-1 text-ink-soft">{careerUploadCopy.dropzoneText}</p>
+      <p className="mt-1 text-sm text-ink-soft sm:text-base">{careerUploadCopy.dropzoneText}</p>
       <p className="mt-2">
         <span className="inline-flex rounded-full border border-rainbow-celeste-border bg-rainbow-celeste-bg px-3 py-1 text-sm font-semibold text-rainbow-celeste-text">
           {careerUploadCopy.dropzoneHint}
@@ -152,15 +168,7 @@ export function FileDropzone({ onFileSelected, ref }: FileDropzoneProps) {
       >
         {careerUploadCopy.chooseFile}
       </button>
-      <input
-        ref={input}
-        type="file"
-        accept=".pdf,.xls,application/pdf,application/vnd.ms-excel"
-        onChange={handleChange}
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-      />
+      {fileInput}
 
       {dropped.length > 1 && (
         <div className="mt-4 w-full border-t border-control-border/40 pt-3">
