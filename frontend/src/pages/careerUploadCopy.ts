@@ -20,6 +20,8 @@ export const careerUploadCopy = {
   chooseFile: 'Elegir archivo',
   guide: {
     title: '¿Cómo descargo el reporte desde el SIU Guaraní?',
+    close: 'Cerrar',
+    gotIt: 'Entendido',
     steps: [
       {
         title: 'Entrá al SIU Guaraní',

@@ -240,9 +240,11 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede
   alcanzar (se habilita con la feature de confirmación).
 - **FR-025**: Mientras se elige el archivo (antes de analizar o tras un error), la pantalla MUST
-  mostrar la guía "¿Cómo descargo el reporte desde el SIU Guaraní?" con tres pasos numerados de color
-  pastel distinto: entrar al SIU Guaraní, ir a Reportes → Plan de estudios y descargar el reporte
-  (en PDF o Excel). La guía no se muestra durante el análisis ni con el resultado.
+  mostrar un botón "¿Cómo descargo el reporte desde el SIU Guaraní?" que abre una ventana modal con
+  tres pasos numerados de color pastel distinto: entrar al SIU Guaraní, ir a Reportes → Plan de
+  estudios y descargar el reporte (en PDF o Excel). La ventana MUST ser accesible: foco dentro
+  mientras está abierta, se cierra con Escape, con "Cerrar", con "Entendido" y al tocar el fondo, y
+  devuelve el foco al botón que la abrió. El botón no se muestra durante el análisis ni con el resultado.
 - **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
   además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
   máximo aceptados.
