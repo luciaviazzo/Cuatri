@@ -6,8 +6,8 @@ import { Logo } from './Logo'
 /** Encabezado de las pantallas internas: marca (lleva al inicio) y enlace "← Volver". */
 export function SiteHeader() {
   return (
-    <header className="border-b border-control-border/40 bg-white">
-      <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-20 border-b border-control-border/40 bg-white">
+      <div className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           aria-label={careerUploadCopy.brandHome}
