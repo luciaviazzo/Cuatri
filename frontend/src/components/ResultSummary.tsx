@@ -30,6 +30,13 @@ export function ResultSummary({ info, total, approved }: ResultSummaryProps) {
       <p className="mt-2 font-display text-lg font-bold text-ink">
         {careerUploadCopy.found(total, approved)}
       </p>
+      {/* Refuerzo visual del avance; el dato ya está en el texto de arriba. */}
+      <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-rainbow-verde-bg/50">
+        <div
+          className="h-full rounded-full bg-rainbow-verde-border"
+          style={{ width: `${total > 0 ? Math.round((approved / total) * 100) : 0}%` }}
+        />
+      </div>
     </div>
   )
 }

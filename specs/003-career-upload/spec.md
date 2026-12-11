@@ -230,6 +230,11 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   al inicio) y un enlace "← Volver" al inicio, en todos sus estados. Es una barra de navegación
   de ancho completo con el logo pegado a la izquierda; es el patrón de las pantallas internas
   (el home, que es la portada, lleva el logo centrado).
+- **FR-027** (criterios de UX): la pantalla MUST priorizar la experiencia de uso: acciones
+  principales de ancho completo en celular y con altura táctil de al menos 44 px; confirmación
+  visible del archivo elegido (ícono verde y nombre); barra de acciones fija abajo en el resultado
+  desde tablet para no recorrer una lista larga; indicador visual de avance (aprobadas sobre el
+  total) además del texto; avisos secundarios con menor peso visual que los datos.
 - **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
   Revisar, Listo) con la etapa actual marcada y las completadas diferenciadas: paso 1 mientras se
   elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede

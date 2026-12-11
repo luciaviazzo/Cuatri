@@ -114,7 +114,8 @@ export function CareerUploadPage() {
                 subjects={group.subjects}
               />
             ))}
-            <div className="mt-10 flex flex-wrap gap-3">
+            {/* Barra fija abajo (desde tablet; en celular ocuparía demasiado alto): con 60 materias las acciones siguen a mano sin recorrer toda la lista. */}
+            <div className="mt-10 flex flex-col gap-3 sm:sticky sm:bottom-3 sm:flex-row sm:flex-wrap sm:rounded-xl sm:border sm:border-control-border/40 sm:bg-cream/95 sm:p-3">
               <PrimaryButton onClick={loadAnother}>{careerUploadCopy.loadAnother}</PrimaryButton>
               <ButtonLink to="/" variant="secondary">
                 {careerUploadCopy.backHome}
@@ -143,9 +144,11 @@ export function CareerUploadPage() {
                 {state.status === 'selected' && (
                   <>
                     <SelectedFile file={state.file} onChange={() => dropzone.current?.openPicker()} />
-                    <PrimaryButton ref={analyzeButton} onClick={analyze}>
-                      {careerUploadCopy.analyze}
-                    </PrimaryButton>
+                    <div className="flex flex-col sm:flex-row">
+                      <PrimaryButton ref={analyzeButton} onClick={analyze}>
+                        {careerUploadCopy.analyze}
+                      </PrimaryButton>
+                    </div>
                   </>
                 )}
                 <div className="pt-4">

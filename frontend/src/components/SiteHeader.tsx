@@ -18,7 +18,7 @@ export function SiteHeader() {
             {homeCopy.brand}
           </span>
         </Link>
-        <Link to="/" className="rounded-lg text-sm font-semibold text-ink hover:text-rose-deep">
+        <Link to="/" className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-ink hover:text-rose-deep">
           <span aria-hidden="true">← </span>
           {careerUploadCopy.back}
         </Link>
