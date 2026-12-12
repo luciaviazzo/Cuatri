@@ -65,7 +65,7 @@ describe('CareerUploadPage: avisos antes de enviar', () => {
 
   it('soltar un archivo no válido avisa igual que con el botón', () => {
     renderPage()
-    const area = screen.getByText('Subí tu plan de estudios').closest('div') as HTMLElement
+    const area = screen.getByText('Subí el reporte del plan de estudios').closest('div') as HTMLElement
     fireEvent.drop(area, { dataTransfer: { files: [fileWith('plan.png', 10)], types: ['Files'] } })
     expect(screen.getByRole('alert')).toHaveTextContent(careerUploadCopy.errors.invalid_file)
     expect(extractPlanMock).not.toHaveBeenCalled()
@@ -73,7 +73,7 @@ describe('CareerUploadPage: avisos antes de enviar', () => {
 
   it('soltar un archivo válido deja listo el análisis', () => {
     renderPage()
-    const area = screen.getByText('Subí tu plan de estudios').closest('div') as HTMLElement
+    const area = screen.getByText('Subí el reporte del plan de estudios').closest('div') as HTMLElement
     fireEvent.drop(area, { dataTransfer: { files: [pdf()], types: ['Files'] } })
     expect(screen.getByRole('button', { name: 'Analizar mi plan' })).toBeInTheDocument()
   })

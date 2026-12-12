@@ -75,19 +75,22 @@ export function CareerUploadPage() {
     <div className="flex min-h-dvh flex-col">
       <RainbowStripe />
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 text-left sm:px-6 sm:py-6 lg:px-8">
+      <main
+        className={`mx-auto flex w-full flex-1 flex-col px-4 py-8 text-left sm:px-6 sm:py-10 lg:px-8 ${
+          reviewing ? 'max-w-5xl' : 'max-w-2xl'
+        }`}
+      >
         {/* Región viva siempre presente: los lectores solo anuncian cambios de una que ya existía. */}
         <div role="status" aria-live="polite" className="sr-only">
           {announcement}
         </div>
 
-        <p className="text-sm font-semibold text-ink">{careerUploadCopy.eyebrow(step)}</p>
-        <h1 className="mt-1 font-display text-2xl leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">
-          {careerUploadCopy.titleLead}{' '}
-          <span className="text-rose-deep">{careerUploadCopy.titleAccent}</span>
+        <p className="text-sm font-medium text-ink-soft sm:text-base">{careerUploadCopy.eyebrow(step)}</p>
+        <h1 className="mt-2 font-display text-2xl leading-tight font-extrabold tracking-tight text-rose-deep sm:text-3xl">
+          {careerUploadCopy.title(step)}
         </h1>
 
-        <div className="mt-3 max-w-2xl">
+        <div className="mt-8">
           <ProgressSteps current={step} />
         </div>
 
@@ -126,13 +129,12 @@ export function CareerUploadPage() {
           </section>
         ) : (
           <>
-            <p className="mt-4 max-w-2xl text-sm text-ink-soft sm:text-base">{careerUploadCopy.intro}</p>
             {state.status === 'analyzing' ? (
-              <div className="mt-6 rounded-2xl border border-control-border/40 bg-white p-4">
+              <div className="mt-8 rounded-2xl border border-control-border/40 bg-white p-4">
                 <AnalyzingStatus slow={state.slow} />
               </div>
             ) : (
-              <div className="mt-4 flex flex-1 flex-col gap-4">
+              <div className="mt-8 flex flex-col gap-8">
                 {state.status === 'error' && (
                   <ErrorMessage
                     ref={errorBox}
@@ -149,7 +151,7 @@ export function CareerUploadPage() {
                   compact={state.status === 'selected'}
                 />
                 {state.status === 'selected' && (
-                  <div className="flex flex-1 flex-col justify-center gap-4 rounded-2xl border-2 border-rainbow-verde-border bg-rainbow-verde-bg/30 p-5 sm:p-8">
+                  <div className="flex flex-col justify-center gap-4 rounded-2xl border-2 border-rainbow-verde-border bg-rainbow-verde-bg/30 p-5 sm:p-8">
                     <SelectedFile file={state.file} onChange={() => dropzone.current?.openPicker()} />
                     <div className="flex flex-col sm:flex-row sm:justify-center">
                       <PrimaryButton ref={analyzeButton} onClick={analyze}>

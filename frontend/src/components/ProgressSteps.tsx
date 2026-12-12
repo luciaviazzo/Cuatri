@@ -31,7 +31,7 @@ export function ProgressSteps({ current }: ProgressStepsProps) {
               {state === 'done' ? '✓' : step}
             </span>
             <span
-              className={`mt-1 block text-xs sm:text-sm ${
+              className={`mt-2 block text-sm ${
                 state === 'todo' ? 'text-ink-soft' : 'font-bold text-ink'
               }`}
             >
@@ -41,7 +41,7 @@ export function ProgressSteps({ current }: ProgressStepsProps) {
             {step < careerUploadCopy.stages.length && (
               <span
                 aria-hidden="true"
-                className="absolute top-4 left-[calc(50%+1.25rem)] h-0.5 w-[calc(100%-2.5rem)] bg-control-border/40"
+                className="absolute top-3.5 left-[calc(50%+1.5rem)] h-1 w-[calc(100%-3rem)] rounded-full bg-control-border/25"
               />
             )}
           </li>

@@ -1,14 +1,15 @@
 import {
+  useId,
   useImperativeHandle,
   useRef,
   useState,
   type ChangeEvent,
   type DragEvent,
+  type KeyboardEvent,
   type MouseEvent,
   type Ref,
 } from 'react'
 import { careerUploadCopy } from '../pages/careerUploadCopy'
-import { secondaryButtonClass } from './buttonStyles'
 
 export interface FileDropzoneHandle {
   openPicker: () => void
@@ -50,7 +51,8 @@ function UploadIcon() {
  */
 export function FileDropzone({ onFileSelected, ref, compact = false }: FileDropzoneProps) {
   const input = useRef<HTMLInputElement>(null)
-  const chooseButton = useRef<HTMLButtonElement>(null)
+  const chooseButton = useRef<HTMLDivElement>(null)
+  const hintId = useId()
   const [dragging, setDragging] = useState(false)
   const [dropped, setDropped] = useState<File[]>([])
   // Entrar a un hijo dispara dragleave en el padre: se cuentan entradas y salidas para no parpadear.
@@ -79,6 +81,13 @@ export function FileDropzone({ onFileSelected, ref, compact = false }: FileDropz
   const handleAreaClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest('button, input, a')) return
     input.current?.click()
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      input.current?.click()
+    }
   }
 
   const handleDragEnter = (event: DragEvent) => {
@@ -139,35 +148,38 @@ export function FileDropzone({ onFileSelected, ref, compact = false }: FileDropz
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`flex min-h-56 flex-1 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-6 text-center ${
+      className={`flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-6 text-center ${
         dragging
           ? 'border-rose-deep bg-white'
           : 'border-rainbow-celeste-border bg-rainbow-celeste-bg/30'
       }`}
     >
-      <span
-        aria-hidden="true"
-        className="mx-auto grid size-12 place-items-center rounded-2xl bg-rainbow-celeste-bg text-rainbow-celeste-text"
-      >
-        <UploadIcon />
-      </span>
-      <p className="mt-3 font-display text-base font-bold text-rainbow-celeste-text sm:text-lg">
-        {dragging ? careerUploadCopy.dropActive : careerUploadCopy.dropzoneTitle}
-      </p>
-      <p className="mt-1 text-sm text-ink-soft sm:text-base">{careerUploadCopy.dropzoneText}</p>
-      <p className="mt-2">
-        <span className="inline-flex rounded-full border border-rainbow-celeste-border bg-rainbow-celeste-bg px-3 py-1 text-sm font-semibold text-rainbow-celeste-text">
-          {careerUploadCopy.dropzoneHint}
-        </span>
-      </p>
-      <button
+      {/* Todo el área abre el selector; para teclado y lectores es un único control. */}
+      <div
         ref={chooseButton}
-        type="button"
-        onClick={() => input.current?.click()}
-        className={`${secondaryButtonClass} mt-4`}
+        role="button"
+        tabIndex={0}
+        aria-label={careerUploadCopy.chooseFile}
+        aria-describedby={hintId}
+        onKeyDown={handleKeyDown}
+        className="flex w-full flex-col items-center rounded-xl py-2"
       >
-        {careerUploadCopy.chooseFile}
-      </button>
+        <span
+          aria-hidden="true"
+          className="mx-auto grid size-12 place-items-center rounded-2xl bg-rainbow-celeste-bg text-rainbow-celeste-text"
+        >
+          <UploadIcon />
+        </span>
+        <p className="mt-3 font-display text-lg font-bold text-rainbow-celeste-text sm:text-xl">
+          {dragging ? careerUploadCopy.dropActive : careerUploadCopy.dropzoneTitle}
+        </p>
+        <p id={hintId} className="mt-2 text-base text-ink-soft">{careerUploadCopy.dropzoneText}</p>
+        <p className="mt-2">
+          <span className="inline-flex rounded-full border border-rainbow-celeste-border bg-rainbow-celeste-bg px-3 py-1 text-sm font-semibold text-rainbow-celeste-text">
+            {careerUploadCopy.dropzoneHint}
+          </span>
+        </p>
+      </div>
       {fileInput}
 
       {dropped.length > 1 && (

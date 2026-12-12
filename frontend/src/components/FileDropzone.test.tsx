@@ -11,7 +11,7 @@ function input(container: HTMLElement): HTMLInputElement {
 describe('FileDropzone (con botón)', () => {
   it('muestra el título del área y el botón "Elegir archivo"', () => {
     render(<FileDropzone onFileSelected={() => {}} />)
-    expect(screen.getByText('Subí tu plan de estudios')).toBeInTheDocument()
+    expect(screen.getByText('Subí el reporte del plan de estudios')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Elegir archivo' })).toBeInTheDocument()
   })
 
@@ -33,7 +33,7 @@ describe('FileDropzone (con botón)', () => {
   it('hacer clic en cualquier parte del área abre el selector', async () => {
     const { container } = render(<FileDropzone onFileSelected={() => {}} />)
     const click = vi.spyOn(input(container), 'click')
-    await userEvent.click(screen.getByText('Subí tu plan de estudios'))
+    await userEvent.click(screen.getByText('Subí el reporte del plan de estudios'))
     expect(click).toHaveBeenCalledTimes(1)
   })
 

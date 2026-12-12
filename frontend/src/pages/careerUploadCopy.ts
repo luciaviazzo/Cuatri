@@ -4,18 +4,15 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 
 /** Textos de la pantalla "Cargá tu carrera" (specs/003-career-upload/contracts/ui-contract.md). */
 export const careerUploadCopy = {
-  title: 'Cargá tu carrera',
-  titleLead: 'Cargá tu',
-  titleAccent: 'carrera',
-  intro: 'Subí el reporte «Plan de estudios» de la facultad y Cuatri detecta tus materias.',
+  title: (step: number) => (step === 1 ? 'Subí el plan de estudios' : 'Revisá tu plan de estudios'),
   eyebrow: (step: number) => `Paso ${step} de 3`,
   stagesLabel: 'Etapas',
   stages: ['Subir plan', 'Revisar', 'Listo'],
   stageDone: ' (completada)',
   brandHome: 'Cuatri, ir al inicio',
   back: 'Volver',
-  dropzoneTitle: 'Subí tu plan de estudios',
-  dropzoneText: 'Arrastrá el archivo acá o elegilo desde tu dispositivo',
+  dropzoneTitle: 'Subí el reporte del plan de estudios',
+  dropzoneText: 'Arrastrá el archivo acá o hacé click para seleccionarlo',
   dropzoneHint: 'PDF o Excel (.xls) · hasta 10 MB',
   chooseFile: 'Elegir archivo',
   guide: {
@@ -29,7 +26,7 @@ export const careerUploadCopy = {
       },
       {
         title: 'Andá a Reportes → Plan de estudios',
-        text: 'En el menú principal encontrás la sección Reportes. Dentro, elegí Plan de estudios.',
+        text: 'En el menú principal encontrás la sección **Reportes**. Dentro, elegí **Plan de estudios**.',
       },
       {
         title: 'Descargá el reporte',

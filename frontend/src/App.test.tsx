@@ -21,6 +21,6 @@ describe('rutas de la app', () => {
 
   it('"/cargar-carrera" muestra la pantalla de carga de la carrera', () => {
     renderAt('/cargar-carrera')
-    expect(screen.getByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
   })
 })

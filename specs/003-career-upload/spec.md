@@ -235,23 +235,22 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   visible del archivo elegido (ícono verde y nombre); barra de acciones fija abajo en el resultado
   desde tablet para no recorrer una lista larga; indicador visual de avance (aprobadas sobre el
   total) además del texto; avisos secundarios con menor peso visual que los datos.
-- **FR-028** (adaptación a la pantalla): el contenido MUST adaptarse al ancho disponible, sin scroll
-  horizontal entre 320 y 1920 px: columna única en celular y, desde tablet, las materias de cada
-  módulo en dos columnas y los avisos del resultado lado a lado; el área de carga usa todo el ancho
-  del contenedor (máximo ~1024 px).
-  También MUST ajustarse en vertical: mientras se elige el archivo, la pantalla ocupa el alto
-  disponible sin scroll (el área de carga crece o se achica con el alto) y solo hay scroll en
-  pantallas muy bajas (menos de ~700 px) o con el resultado.
+- **FR-028** (composición y adaptación): al elegir el archivo la pantalla MUST verse como una
+  columna centrada y angosta (~670 px): "Paso 1 de 3", título "Subí el plan de estudios" en rosa
+  profundo, indicador de etapas a todo el ancho de la columna, área de carga celeste y la guía del
+  SIU debajo, con aire entre bloques. Con el resultado la columna se ensancha (~1024 px) y las
+  materias de cada módulo se muestran en dos columnas desde tablet. Sin scroll horizontal entre 320
+  y 1920 px. El único elemento que cruza todo el ancho es la barra superior, con el logo a la
+  izquierda y "← Volver" a la derecha.
 - **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
   Revisar, Listo) con la etapa actual marcada y las completadas diferenciadas: paso 1 mientras se
   elige, analiza o falla el archivo, y paso 2 con el resultado. La etapa "Listo" todavía no se puede
   alcanzar (se habilita con la feature de confirmación).
 - **FR-025**: Mientras se elige el archivo (antes de analizar o tras un error), la pantalla MUST
-  mostrar un botón "¿Cómo descargo el reporte desde el SIU Guaraní?" que abre una ventana modal con
-  tres pasos numerados de color pastel distinto: entrar al SIU Guaraní, ir a Reportes → Plan de
-  estudios y descargar el reporte (en PDF o Excel). La ventana MUST ser accesible: foco dentro
-  mientras está abierta, se cierra con Escape, con "Cerrar", con "Entendido" y al tocar el fondo, y
-  devuelve el foco al botón que la abrió. El botón no se muestra durante el análisis ni con el resultado.
+  mostrar la guía "¿Cómo descargo el reporte desde el SIU Guaraní?" como una tarjeta en línea (debajo
+  del área de carga) con encabezado amarillo y tres pasos numerados de color pastel distinto
+  unidos por una línea: entrar al SIU Guaraní, ir a **Reportes** → **Plan de estudios** y descargar
+  el reporte (en PDF o Excel). No se muestra durante el análisis ni con el resultado.
 - **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
   además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
   máximo aceptados.

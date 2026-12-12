@@ -45,8 +45,7 @@ beforeEach(() => {
 describe('CareerUploadPage: antes de elegir el archivo', () => {
   it('muestra el título, la explicación con formatos y tamaño máximo y el área de carga', () => {
     renderPage()
-    expect(screen.getByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
-    expect(screen.getByText(/Subí el reporte/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
     expect(screen.getByText(/PDF o Excel \(\.xls\) · hasta 10 MB/)).toBeInTheDocument()
     expect(screen.getByText('Paso 1 de 3')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Elegir archivo' })).toBeInTheDocument()
@@ -57,7 +56,7 @@ describe('CareerUploadPage: antes de elegir el archivo', () => {
     const { container } = renderPage()
     await userEvent.upload(fileInput(container), planFile())
     expect(screen.queryByRole('button', { name: 'Elegir archivo' })).not.toBeInTheDocument()
-    expect(screen.queryByText('Subí tu plan de estudios')).not.toBeInTheDocument()
+    expect(screen.queryByText('Subí el reporte del plan de estudios')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Cambiar archivo' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Analizar mi plan' })).toBeInTheDocument()
     expect(fileInput(container)).toBeInTheDocument()
@@ -155,7 +154,7 @@ describe('CareerUploadPage: resultado', () => {
     const { container } = renderPage()
     await analyzeSample(container)
     await userEvent.click(screen.getByRole('button', { name: 'Cargar otro archivo' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
     expect(screen.queryByText('Esto es lo que encontramos')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Elegir archivo' })).toHaveFocus()
   })

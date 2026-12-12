@@ -24,7 +24,7 @@ describe('navegación entre el inicio y la carga de la carrera', () => {
   it('el botón principal del inicio lleva a la pantalla de carga', async () => {
     renderApp('/')
     await userEvent.click(screen.getByRole('link', { name: '+ Cargar mi primera carrera' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
     expect(screen.queryByText('Planificá tu cursada')).not.toBeInTheDocument()
   })
 

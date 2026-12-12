@@ -39,6 +39,6 @@ describe('HomePage: teclado', () => {
     )
     await user.tab()
     await user.keyboard('{Enter}')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Cargá tu carrera' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
   })
 })
