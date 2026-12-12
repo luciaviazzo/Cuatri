@@ -250,12 +250,17 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   mostrar la guía "¿Cómo descargo el reporte desde el SIU Guaraní?" como una tarjeta en línea (debajo
   del área de carga) con encabezado amarillo y tres pasos numerados de color pastel distinto
   unidos por una línea: entrar al SIU Guaraní, ir a **Reportes** → **Plan de estudios** y descargar
-  el reporte (en PDF o Excel). Solo se muestra al elegir el archivo por primera vez o tras un error: no
-  durante el análisis, con un archivo elegido ni con el resultado.
+  el reporte (en PDF o Excel). Solo se muestra al elegir el archivo por primera vez: no durante el
+  análisis, con un archivo elegido, con un error ni con el resultado.
 - **FR-029**: Con un archivo elegido (antes de analizar) la pantalla MUST mostrarse como "Confirmá el
   archivo" (paso 1 de 3): una tarjeta con ícono según el tipo (PDF/XLS), nombre y tamaño y el botón
   "Cambiar archivo"; debajo, "Analizar mi plan →" (único botón principal; para elegir otro archivo
   está "Cambiar archivo"). En esta vista no se muestra la guía del SIU ni el área de carga.
+- **FR-030**: Cuando el análisis falla, la pantalla MUST mostrar una tarjeta de error centrada (ícono,
+  título propio de la causa, explicación y acciones) en lugar del área de carga: "Probar con otro
+  archivo" abre el selector y, solo con servicio no disponible, se suma "Reintentar". Si el archivo se
+  leyó pero no tiene materias, MUST ofrecer además "Cargar materias a mano"; esa carga todavía no
+  existe, así que el botón se muestra deshabilitado con el aviso "próximamente".
 - **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
   además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
   máximo aceptados.

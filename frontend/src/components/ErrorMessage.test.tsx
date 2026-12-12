@@ -24,10 +24,10 @@ describe('ErrorMessage', () => {
     expect(messages.size).toBe(codes.length)
   })
 
-  it('siempre ofrece "Elegir otro archivo" y no ofrece reintentar si no corresponde', async () => {
+  it('siempre ofrece "Probar con otro archivo" y no ofrece reintentar si no corresponde', async () => {
     const onChooseOther = vi.fn()
     render(<ErrorMessage code="empty_file" canRetry={false} onChooseOther={onChooseOther} onRetry={() => {}} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Elegir otro archivo' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Probar con otro archivo' }))
     expect(onChooseOther).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument()
   })
@@ -37,7 +37,28 @@ describe('ErrorMessage', () => {
     render(<ErrorMessage code="service_unavailable" canRetry onChooseOther={() => {}} onRetry={onRetry} />)
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
     expect(onRetry).toHaveBeenCalledTimes(1)
-    expect(screen.getByRole('button', { name: 'Elegir otro archivo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Probar con otro archivo' })).toBeInTheDocument()
+  })
+
+  it('cada causa tiene su título', () => {
+    const titles = new Set(codes.map((code) => careerUploadCopy.errorTitles[code]))
+    expect(titles.size).toBe(codes.length)
+    render(<ErrorMessage code="no_subjects_found" canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />)
+    expect(
+      screen.getByRole('heading', { name: 'No pudimos detectar materias en este archivo' }),
+    ).toBeInTheDocument()
+  })
+
+  it('sin materias detectadas ofrece "Cargar materias a mano", todavía no disponible', () => {
+    render(<ErrorMessage code="no_subjects_found" canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />)
+    const manual = screen.getByRole('button', { name: 'Cargar materias a mano' })
+    expect(manual).toBeDisabled()
+    expect(manual).toHaveAccessibleDescription('Cargar a mano estará disponible próximamente.')
+  })
+
+  it('con otras causas no ofrece cargar a mano', () => {
+    render(<ErrorMessage code="invalid_file" canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />)
+    expect(screen.queryByRole('button', { name: 'Cargar materias a mano' })).not.toBeInTheDocument()
   })
 
   it('no muestra detalles técnicos', () => {

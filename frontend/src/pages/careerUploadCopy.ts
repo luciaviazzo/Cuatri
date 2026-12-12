@@ -69,16 +69,25 @@ export const careerUploadCopy = {
   loadAnother: 'Cargar otro archivo',
   backHome: 'Volver al inicio',
 
-  chooseOther: 'Elegir otro archivo',
+  chooseOther: 'Probar con otro archivo',
+  manualEntry: 'Cargar materias a mano',
+  manualSoon: 'Cargar a mano estará disponible próximamente.',
   retry: 'Reintentar',
   errors: {
     invalid_file:
       'Ese archivo no parece un PDF ni un Excel (.xls) válido. Probá con el reporte «Plan de estudios» tal como lo descargaste.',
-    empty_file: 'El archivo está vacío. Elegí otro.',
+    empty_file: 'El archivo no tiene contenido. Elegí otro.',
     file_too_large: 'El archivo pesa más de 10 MB. Elegí uno más liviano.',
     no_subjects_found:
-      'No encontramos materias en ese archivo. Revisá que sea el reporte «Plan de estudios» y probá de nuevo.',
+      'El archivo se leyó correctamente, pero no encontramos ninguna materia reconocible. Esto puede pasar si está escaneado como imagen, tiene un formato muy distinto al habitual, o no corresponde a un plan de estudios.',
     service_unavailable:
       'No pudimos conectarnos con el servicio. Revisá tu conexión y probá de nuevo en un momento.',
+  } satisfies Record<ExtractionErrorCode, string>,
+  errorTitles: {
+    invalid_file: 'No pudimos leer este archivo',
+    empty_file: 'El archivo está vacío',
+    file_too_large: 'El archivo pesa demasiado',
+    no_subjects_found: 'No pudimos detectar materias en este archivo',
+    service_unavailable: 'No pudimos conectarnos con el servicio',
   } satisfies Record<ExtractionErrorCode, string>,
 } as const

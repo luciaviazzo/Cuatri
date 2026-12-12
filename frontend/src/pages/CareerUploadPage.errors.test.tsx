@@ -101,7 +101,7 @@ describe('CareerUploadPage: errores del servicio', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Analizar mi plan' }))
     expect(await screen.findByRole('alert')).toHaveTextContent(careerUploadCopy.errors[code])
     expect(screen.getByRole('alert')).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Elegir otro archivo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Probar con otro archivo' })).toBeInTheDocument()
   })
 
   it('solo el servicio no disponible ofrece reintentar', async () => {
@@ -127,14 +127,14 @@ describe('CareerUploadPage: errores del servicio', () => {
     expect(extractPlanMock.mock.calls[1][0]).toBe(file)
   })
 
-  it('"Elegir otro archivo" abre el selector', async () => {
+  it('"Probar con otro archivo" abre el selector', async () => {
     extractPlanMock.mockRejectedValue(new ExtractionError('empty_file'))
     const { container } = renderPage()
     await userEvent.upload(fileInput(container), pdf())
     await userEvent.click(screen.getByRole('button', { name: 'Analizar mi plan' }))
     await screen.findByRole('alert')
     const click = vi.spyOn(fileInput(container), 'click')
-    await userEvent.click(screen.getByRole('button', { name: 'Elegir otro archivo' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Probar con otro archivo' }))
     expect(click).toHaveBeenCalledTimes(1)
   })
 })

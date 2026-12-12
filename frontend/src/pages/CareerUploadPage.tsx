@@ -150,7 +150,7 @@ export function CareerUploadPage() {
                 <FileDropzone
                   ref={dropzone}
                   onFileSelected={selectFile}
-                  compact={state.status === 'selected'}
+                  compact={selecting || state.status === 'error'}
                 />
                 {state.status === 'selected' && (
                   <>
@@ -165,7 +165,7 @@ export function CareerUploadPage() {
                     </div>
                   </>
                 )}
-                {!selecting && <DownloadGuide />}
+                {!selecting && state.status !== 'error' && <DownloadGuide />}
               </div>
             )}
           </>
