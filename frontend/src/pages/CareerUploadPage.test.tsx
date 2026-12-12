@@ -62,6 +62,16 @@ describe('CareerUploadPage: antes de elegir el archivo', () => {
     expect(fileInput(container)).toBeInTheDocument()
   })
 
+  it('con un archivo elegido muestra "Confirmá el archivo" y sin la guía', async () => {
+    const { container } = renderPage()
+    await userEvent.upload(fileInput(container), planFile())
+    expect(screen.getByRole('heading', { level: 1, name: 'Confirmá el archivo' })).toBeInTheDocument()
+    expect(screen.getByText('Paso 1 de 3')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /SIU Guaraní/ })).not.toBeInTheDocument()
+
+    expect(screen.queryByRole('button', { name: 'Quitar archivo' })).not.toBeInTheDocument()
+  })
+
   it('despierta al backend una vez al entrar', () => {
     renderPage()
     expect(warmUpMock).toHaveBeenCalledTimes(1)
@@ -78,7 +88,7 @@ describe('CareerUploadPage: elegir y analizar', () => {
     const { container } = renderPage()
     await userEvent.upload(fileInput(container), planFile())
     expect(screen.getByText('plan_sintetico.pdf')).toBeInTheDocument()
-    expect(screen.getByText('(24 KB)')).toBeInTheDocument()
+    expect(screen.getByText('24 KB')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Analizar mi plan' })).toBeEnabled()
   })
 

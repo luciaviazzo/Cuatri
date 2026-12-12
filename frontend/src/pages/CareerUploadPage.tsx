@@ -58,6 +58,8 @@ export function CareerUploadPage() {
 
   const reviewing = state.status === 'success'
   const step = reviewing ? 2 : 1
+  const selecting = state.status === 'selected'
+  const view = reviewing ? 'review' : selecting ? 'confirm' : 'upload'
 
   const announcement =
     state.status === 'analyzing'
@@ -87,7 +89,7 @@ export function CareerUploadPage() {
 
         <p className="text-sm font-medium text-ink-soft sm:text-base">{careerUploadCopy.eyebrow(step)}</p>
         <h1 className="mt-2 font-display text-2xl leading-tight font-extrabold tracking-tight text-rose-deep sm:text-3xl">
-          {careerUploadCopy.title(step)}
+          {careerUploadCopy.title(view)}
         </h1>
 
         <div className="mt-8">
@@ -151,16 +153,19 @@ export function CareerUploadPage() {
                   compact={state.status === 'selected'}
                 />
                 {state.status === 'selected' && (
-                  <div className="flex flex-col justify-center gap-4 rounded-2xl border-2 border-rainbow-verde-border bg-rainbow-verde-bg/30 p-5 sm:p-8">
+                  <>
                     <SelectedFile file={state.file} onChange={() => dropzone.current?.openPicker()} />
-                    <div className="flex flex-col sm:flex-row sm:justify-center">
-                      <PrimaryButton ref={analyzeButton} onClick={analyze}>
+                    <div className="flex">
+                      <PrimaryButton ref={analyzeButton} onClick={analyze} size="sm">
                         {careerUploadCopy.analyze}
+                        <span aria-hidden="true" className="ml-2">
+                          →
+                        </span>
                       </PrimaryButton>
                     </div>
-                  </div>
+                  </>
                 )}
-                <DownloadGuide />
+                {!selecting && <DownloadGuide />}
               </div>
             )}
           </>
