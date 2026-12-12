@@ -63,10 +63,28 @@ export const careerUploadCopy = {
   inProgress: 'En curso',
   noStatus: 'Sin estado',
   undeterminedNote:
-    'El año del plan y las correlativas figuran como «sin determinar» porque el archivo no los trae. Más adelante vas a poder completarlos.',
+    'El año del plan y las correlativas figuran como «sin determinar» porque el archivo no los trae. Podés completarlos o corregir cualquier dato con el lápiz de cada materia.',
   reviewNotice:
     'Este resultado es solo para revisar y todavía no se guarda. Si salís o recargás, vas a tener que volver a subir el archivo.',
 
+  year: (year: number) => `Año ${year}`,
+  prerequisites: (list: string) => `Correlativas: ${list}`,
+  noPrerequisites: 'Correlativas: ninguna',
+  edit: {
+    button: (name: string) => `Editar ${name}`,
+    formLabel: (name: string) => `Editar ${name}`,
+    nameLabel: 'Nombre',
+    yearLabel: 'Año del plan (1 a 9)',
+    prerequisitesLabel: 'Correlativas',
+    prerequisitesHelp: 'Una por línea, con el código o el nombre de la materia.',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    updated: (name: string) => `Materia actualizada: ${name}`,
+    errors: {
+      name: 'Escribí el nombre de la materia.',
+      year: 'El año tiene que ser un número entero del 1 al 9.',
+    },
+  },
   chooseOther: 'Probar con otro archivo',
   retry: 'Reintentar',
   errors: {

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import type { Materia } from '../types/plan'
 import { SubjectItem } from './SubjectItem'
 
@@ -77,5 +78,63 @@ describe('SubjectItem', () => {
   it('créditos con decimales usan coma', () => {
     renderItem({ ...base, credits: '4.50' })
     expect(screen.getByText('4,5 créditos')).toBeInTheDocument()
+  })
+
+  it('sin onSave no ofrece editar', () => {
+    renderItem(base)
+    expect(screen.queryByRole('button', { name: /Editar/ })).not.toBeInTheDocument()
+  })
+
+  it('muestra el año y las correlativas cuando tienen valor, y nada si están sin determinar', () => {
+    const { unmount } = renderItem(base)
+    expect(screen.queryByText(/Correlativas/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Año/)).not.toBeInTheDocument()
+    unmount()
+    renderItem({
+      ...base,
+      year: 2,
+      prerequisites: [
+        { kind: 'subject', text: 'A' },
+        { kind: 'unparsed', text: 'Ingreso' },
+      ],
+    })
+    expect(screen.getByText('10 créditos · Año 2')).toBeInTheDocument()
+    expect(screen.getByText('Correlativas: A, Ingreso')).toBeInTheDocument()
+  })
+
+  it('correlativas vacías (ya cargadas) se muestran como "ninguna"', () => {
+    renderItem({ ...base, prerequisites: [] })
+    expect(screen.getByText('Correlativas: ninguna')).toBeInTheDocument()
+  })
+
+  it('el lápiz abre el mini-formulario; guardar aplica y devuelve el foco al lápiz', async () => {
+    const onSave = vi.fn()
+    const user = userEvent.setup()
+    render(
+      <ul>
+        <SubjectItem subject={base} allSubjects={[base]} onSave={onSave} />
+      </ul>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Editar Lectura y Escritura Académica' }))
+    expect(screen.getByLabelText('Nombre')).toHaveFocus()
+    await user.type(screen.getByLabelText('Año del plan (1 a 9)'), '1')
+    await user.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ year: 1 }))
+    expect(screen.queryByRole('form')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Editar Lectura y Escritura Académica' })).toHaveFocus()
+  })
+
+  it('cancelar cierra sin guardar y devuelve el foco al lápiz', async () => {
+    const onSave = vi.fn()
+    const user = userEvent.setup()
+    render(
+      <ul>
+        <SubjectItem subject={base} allSubjects={[base]} onSave={onSave} />
+      </ul>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Editar Lectura y Escritura Académica' }))
+    await user.keyboard('{Escape}')
+    expect(onSave).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Editar Lectura y Escritura Académica' })).toHaveFocus()
   })
 })

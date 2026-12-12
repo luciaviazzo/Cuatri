@@ -72,6 +72,27 @@ describe('CareerUploadPage: antes de elegir el archivo', () => {
     expect(screen.queryByRole('button', { name: 'Quitar archivo' })).not.toBeInTheDocument()
   })
 
+  it('se puede corregir nombre, año y correlativas de una materia y el resto no cambia', async () => {
+    const { container } = renderPage()
+    await analyzeSample(container)
+    const target = sample.subjects[0]
+    const total = sample.subjects.length
+    await userEvent.click(screen.getByRole('button', { name: `Editar ${target.name}` }))
+    await userEvent.clear(screen.getByLabelText('Nombre'))
+    await userEvent.type(screen.getByLabelText('Nombre'), 'Lectura Académica')
+    await userEvent.type(screen.getByLabelText('Año del plan (1 a 9)'), '1')
+    await userEvent.type(screen.getByLabelText('Correlativas'), sample.subjects[1].name)
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
+
+    expect(screen.getByText('Lectura Académica')).toBeInTheDocument()
+    expect(screen.queryByText(target.name)).not.toBeInTheDocument()
+    expect(screen.getByText(/· Año 1/)).toBeInTheDocument()
+    expect(screen.getByText(`Correlativas: ${sample.subjects[1].name}`)).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Materia actualizada: Lectura Académica')
+    expect(screen.getAllByRole('button', { name: /^Editar / })).toHaveLength(total)
+    expect(screen.getByText(`${total} materias detectadas · 6 aprobadas`)).toBeInTheDocument()
+  })
+
   it('despierta al backend una vez al entrar', () => {
     renderPage()
     expect(warmUpMock).toHaveBeenCalledTimes(1)

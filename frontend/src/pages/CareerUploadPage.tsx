@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnalyzingStatus } from '../components/AnalyzingStatus'
 import { DownloadGuide } from '../components/DownloadGuide'
 import { ErrorMessage } from '../components/ErrorMessage'
@@ -20,7 +20,8 @@ import { careerUploadCopy } from './careerUploadCopy'
 
 /** Pantalla "Cargá tu carrera": subir el plan, analizarlo y revisar las materias detectadas. */
 export function CareerUploadPage() {
-  const { state, selectFile, analyze, retry } = usePlanExtraction()
+  const { state, selectFile, analyze, retry, updateSubject } = usePlanExtraction()
+  const [editNote, setEditNote] = useState('')
   const dropzone = useRef<FileDropzoneHandle>(null)
   const resultTitle = useRef<HTMLHeadingElement>(null)
   const errorBox = useRef<HTMLDivElement>(null)
@@ -53,7 +54,8 @@ export function CareerUploadPage() {
         ? `${careerUploadCopy.analyzing} ${careerUploadCopy.slow}`
         : careerUploadCopy.analyzing
       : state.status === 'success'
-        ? careerUploadCopy.announce(
+        ? editNote ||
+          careerUploadCopy.announce(
             state.result.subjects.length,
             countApproved(state.result.subjects),
           )
@@ -105,6 +107,11 @@ export function CareerUploadPage() {
                 key={group.name ?? '__sin_modulo__'}
                 name={group.name}
                 subjects={group.subjects}
+                allSubjects={state.result.subjects}
+                onEditSubject={(subject, changes) => {
+                  updateSubject(subject, changes)
+                  setEditNote(careerUploadCopy.edit.updated(changes.name))
+                }}
               />
             ))}
           </section>

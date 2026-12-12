@@ -8,6 +8,6 @@ describe('UndeterminedNote', () => {
     const text = screen.getByText(/sin determinar/).textContent ?? ''
     expect(text).toContain('año del plan')
     expect(text).toContain('correlativas')
-    expect(text).toContain('Más adelante vas a poder completarlos')
+    expect(text).toContain('con el lápiz de cada materia')
   })
 })

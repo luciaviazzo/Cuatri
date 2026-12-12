@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ABORT_AFTER_MS, SLOW_AFTER_MS } from '../config'
 import { ExtractionError, extractPlan } from '../service/planService'
 import type { ExtractionErrorCode, ExtractionState } from '../types/extraction'
+import type { Materia } from '../types/plan'
+import type { SubjectChanges } from '../utils/subjectEdit'
 import { validateFile } from '../utils/validateFile'
 
 /**
@@ -85,8 +87,25 @@ export function usePlanExtraction() {
     setState({ status: 'idle' })
   }, [cancelRunning])
 
+  /** Corrige nombre, año o correlativas de una materia del resultado (solo en memoria). */
+  const updateSubject = useCallback((target: Materia, changes: SubjectChanges) => {
+    setState((previous) =>
+      previous.status === 'success'
+        ? {
+            ...previous,
+            result: {
+              ...previous.result,
+              subjects: previous.result.subjects.map((item) =>
+                item === target ? { ...item, ...changes } : item,
+              ),
+            },
+          }
+        : previous,
+    )
+  }, [])
+
   /** Reintenta con el mismo archivo (solo tiene sentido tras un servicio no disponible). */
   const retry = analyze
 
-  return { state, selectFile, analyze, retry, reset }
+  return { state, selectFile, analyze, retry, reset, updateSubject }
 }

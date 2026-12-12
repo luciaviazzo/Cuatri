@@ -239,7 +239,8 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   columna centrada y angosta (~670 px): "Paso 1 de 3", título "Subí el plan de estudios" en rosa
   profundo, indicador de etapas a todo el ancho de la columna, área de carga celeste y la guía del
   SIU debajo, con aire entre bloques. Con el resultado la columna se ensancha (~1024 px) y las
-  materias de cada módulo se muestran en dos columnas desde tablet. Sin scroll horizontal entre 320
+  materias de cada módulo se muestran en dos columnas desde tablet (los módulos no se pliegan: se
+  evaluó una vista en una columna con desplegables y se descartó). Sin scroll horizontal entre 320
   y 1920 px. El único elemento que cruza todo el ancho es la barra superior, con el logo a la
   izquierda y "← Volver" a la derecha.
 - **FR-024**: La pantalla MUST mostrar "Paso N de 3" y un indicador de las tres etapas (Subir plan,
@@ -262,6 +263,20 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   leyó pero no tiene materias, MUST explicar las causas posibles (archivo escaneado como imagen,
   formato muy distinto o que no sea un plan de estudios). Cargar las materias a mano queda fuera de
   alcance: se evaluó y se descartó.
+- **FR-031** (corregir una materia): en el resultado, cada materia MUST tener un ícono de lápiz
+  ("Editar <nombre>") que abre un mini-formulario en el mismo lugar, con tres campos: nombre
+  (obligatorio), año del plan (número entero de 1 a 9, o vacío) y correlativas (una por línea, o
+  vacío). "Guardar" aplica los cambios a esa materia y "Cancelar" (o Escape) los descarta.
+- **FR-032**: Validación del mini-formulario: nombre no vacío y año entero de 1 a 9. Un error se muestra
+  junto al campo, lo marca como inválido y le da el foco; no se guarda hasta corregirlo. Al abrir, el
+  foco va al nombre; al guardar o cancelar, vuelve al lápiz de esa materia y se anuncia "Materia
+  actualizada: …" para lectores de pantalla.
+- **FR-033**: Cada materia MUST mostrar el año y las correlativas cuando tienen valor ("Año 2",
+  "Correlativas: A, B"); sin determinar no se muestra nada. Una correlativa que coincide con el código
+  o el nombre de otra materia del resultado se toma como materia; si no, queda como texto sin
+  interpretar. Dejar el campo vacío en una materia que ya tenía correlativas las deja en "ninguna".
+- **FR-034**: Las correcciones viven solo en memoria, igual que el resultado: no se guardan ni existen
+  en el back, y se pierden si se sale o se recarga.
 - **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
   además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
   máximo aceptados.
