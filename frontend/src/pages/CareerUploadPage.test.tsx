@@ -152,20 +152,4 @@ describe('CareerUploadPage: resultado', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Esto es lo que encontramos' })).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('14 materias detectadas, 6 aprobadas')
   })
-
-  it('ofrece "Cargar otro archivo" y "Volver al inicio"', async () => {
-    const { container } = renderPage()
-    await analyzeSample(container)
-    expect(screen.getByRole('button', { name: 'Cargar otro archivo' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
-  })
-
-  it('"Cargar otro archivo" vuelve al inicio de la pantalla y deja el foco en "Elegir archivo"', async () => {
-    const { container } = renderPage()
-    await analyzeSample(container)
-    await userEvent.click(screen.getByRole('button', { name: 'Cargar otro archivo' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Subí el plan de estudios' })).toBeInTheDocument()
-    expect(screen.queryByText('Esto es lo que encontramos')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Elegir archivo' })).toHaveFocus()
-  })
 })

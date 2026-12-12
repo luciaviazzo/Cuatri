@@ -34,13 +34,13 @@ describe('navegación entre el inicio y la carga de la carrera', () => {
     expect(screen.queryByText(/muy pronto|próximamente/i)).not.toBeInTheDocument()
   })
 
-  it('"Volver al inicio" desde el resultado lleva de vuelta al inicio', async () => {
+  it('"Volver" de la barra desde el resultado lleva de vuelta al inicio', async () => {
     vi.mocked(extractPlan).mockResolvedValue(sampleJson as ExtractionResult)
     const { container } = renderApp('/cargar-carrera')
     const input = container.querySelector('input[type="file"]') as HTMLInputElement
     fireEvent.change(input, { target: { files: [new File([new Uint8Array(100)], 'plan.pdf')] } })
     await userEvent.click(screen.getByRole('button', { name: 'Analizar mi plan' }))
-    await userEvent.click(await screen.findByRole('link', { name: 'Volver al inicio' }))
+    await userEvent.click(await screen.findByRole('link', { name: /Volver/ }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Planificá tu cursada sin volverte loca.',
     )

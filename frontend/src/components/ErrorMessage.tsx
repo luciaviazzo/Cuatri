@@ -38,7 +38,7 @@ export function ErrorMessage({ code, canRetry, onChooseOther, onRetry, ref }: Er
       ref={ref}
       role="alert"
       tabIndex={-1}
-      className="rounded-2xl border border-rainbow-rosa-border bg-rainbow-rosa-bg/40 px-6 py-8 text-center text-rainbow-rosa-text"
+      className="rounded-2xl border border-rainbow-rosa-border bg-rainbow-rosa-bg/40 px-6 py-8 text-center text-rainbow-rosa-text focus:outline-none"
     >
       <span
         aria-hidden="true"
@@ -63,22 +63,7 @@ export function ErrorMessage({ code, canRetry, onChooseOther, onRetry, ref }: Er
             {careerUploadCopy.chooseOther}
           </PrimaryButton>
         )}
-        {code === 'no_subjects_found' && (
-          <button
-            type="button"
-            disabled
-            aria-describedby="manual-soon"
-            className={`${secondaryButtonSmClass} disabled:cursor-not-allowed disabled:opacity-60`}
-          >
-            {careerUploadCopy.manualEntry}
-          </button>
-        )}
       </div>
-      {code === 'no_subjects_found' && (
-        <p id="manual-soon" className="mt-3 text-sm">
-          {careerUploadCopy.manualSoon}
-        </p>
-      )}
     </div>
   )
 }

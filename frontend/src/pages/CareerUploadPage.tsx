@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { AnalyzingStatus } from '../components/AnalyzingStatus'
-import { ButtonLink } from '../components/ButtonLink'
 import { DownloadGuide } from '../components/DownloadGuide'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { FileDropzone, type FileDropzoneHandle } from '../components/FileDropzone'
@@ -21,12 +20,11 @@ import { careerUploadCopy } from './careerUploadCopy'
 
 /** Pantalla "Cargá tu carrera": subir el plan, analizarlo y revisar las materias detectadas. */
 export function CareerUploadPage() {
-  const { state, selectFile, analyze, retry, reset } = usePlanExtraction()
+  const { state, selectFile, analyze, retry } = usePlanExtraction()
   const dropzone = useRef<FileDropzoneHandle>(null)
   const resultTitle = useRef<HTMLHeadingElement>(null)
   const errorBox = useRef<HTMLDivElement>(null)
   const analyzeButton = useRef<HTMLButtonElement>(null)
-  const focusPickerAfterReset = useRef(false)
 
   useWarmUp()
   useBlockWindowDrop()
@@ -43,18 +41,6 @@ export function CareerUploadPage() {
   useEffect(() => {
     if (selectedFile !== null) analyzeButton.current?.focus()
   }, [selectedFile])
-
-  useEffect(() => {
-    if (state.status === 'idle' && focusPickerAfterReset.current) {
-      focusPickerAfterReset.current = false
-      dropzone.current?.focusChooseButton()
-    }
-  }, [state.status])
-
-  const loadAnother = () => {
-    focusPickerAfterReset.current = true
-    reset()
-  }
 
   const reviewing = state.status === 'success'
   const step = reviewing ? 2 : 1
@@ -121,13 +107,6 @@ export function CareerUploadPage() {
                 subjects={group.subjects}
               />
             ))}
-            {/* Barra fija abajo (desde tablet; en celular ocuparía demasiado alto): con 60 materias las acciones siguen a mano sin recorrer toda la lista. */}
-            <div className="mt-10 flex flex-col gap-3 sm:sticky sm:bottom-3 sm:flex-row sm:flex-wrap sm:rounded-xl sm:border sm:border-control-border/40 sm:bg-cream sm:p-3 sm:shadow-md">
-              <PrimaryButton onClick={loadAnother}>{careerUploadCopy.loadAnother}</PrimaryButton>
-              <ButtonLink to="/" variant="secondary">
-                {careerUploadCopy.backHome}
-              </ButtonLink>
-            </div>
           </section>
         ) : (
           <>

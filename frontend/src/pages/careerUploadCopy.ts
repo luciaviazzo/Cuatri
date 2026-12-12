@@ -66,12 +66,8 @@ export const careerUploadCopy = {
     'El año del plan y las correlativas figuran como «sin determinar» porque el archivo no los trae. Más adelante vas a poder completarlos.',
   reviewNotice:
     'Este resultado es solo para revisar y todavía no se guarda. Si salís o recargás, vas a tener que volver a subir el archivo.',
-  loadAnother: 'Cargar otro archivo',
-  backHome: 'Volver al inicio',
 
   chooseOther: 'Probar con otro archivo',
-  manualEntry: 'Cargar materias a mano',
-  manualSoon: 'Cargar a mano estará disponible próximamente.',
   retry: 'Reintentar',
   errors: {
     invalid_file:

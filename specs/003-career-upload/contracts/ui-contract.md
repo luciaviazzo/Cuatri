@@ -30,7 +30,7 @@ inicio, que pasa a ser un enlace.
 | Dato ausente | `sin dato` |
 | Nota de "sin determinar" | `El año del plan y las correlativas figuran como «sin determinar» porque el archivo no los trae. Más adelante vas a poder completarlos.` |
 | Aviso de revisión | `Este resultado es solo para revisar y todavía no se guarda. Si salís o recargás, vas a tener que volver a subir el archivo.` |
-| Acciones | `Cargar otro archivo` · `Volver al inicio` |
+| Acciones | Ninguna propia: se sale con el «← Volver» de la barra superior |
 
 ### Errores (`role="alert"`)
 
@@ -72,11 +72,10 @@ archivo elegido.
 | Archivo elegido | En el botón "Analizar mi plan" |
 | Resultado listo | En el `h2` del resultado (`tabIndex=-1`) |
 | Error | En el contenedor del mensaje |
-| "Cargar otro archivo" | En "Elegir archivo" |
 | "Cambiar archivo" | Abre el selector de archivos |
 
-Orden de Tab: "Elegir archivo" → (con archivo) "Cambiar archivo" → "Analizar mi plan" → (con resultado)
-"Cargar otro archivo" → "Volver al inicio". Todo lo que se hace arrastrando se puede hacer con el
+Orden de Tab: barra superior → "Elegir archivo" → (con archivo) "Cambiar archivo" → "Analizar mi plan".
+Todo lo que se hace arrastrando se puede hacer con el
 botón y con teclado.
 
 ## Responsive y legibilidad

@@ -84,7 +84,7 @@ describe('CareerUploadPage: accesibilidad por estado', () => {
     await userEvent.upload(fileInput(container), pdf())
     await userEvent.click(screen.getByRole('button', { name: 'Analizar mi plan' }))
     await screen.findByRole('heading', { level: 2 })
-    for (const control of [...screen.getAllByRole('button'), ...screen.getAllByRole('link')]) {
+    for (const control of [...screen.queryAllByRole('button'), ...screen.getAllByRole('link')]) {
       expect(control).toHaveAccessibleName()
     }
   })

@@ -54,8 +54,8 @@ con sus datos y con lo que falta marcado como "sin determinar".
    explicación breve indica que esos datos se podrán completar más adelante.
 9. **Given** un resultado, **When** la persona lo mira, **Then** un aviso claro indica que es solo
    para revisar y todavía no se guarda: si sale o recarga, tiene que volver a subir el archivo.
-10. **Given** un resultado, **When** la persona llega al final, **Then** encuentra las acciones
-    "Cargar otro archivo" (vuelve a elegir un archivo desde cero) y "Volver al inicio".
+10. **Given** un resultado, **When** la persona quiere salir, **Then** usa el "← Volver" de la barra
+    superior (el resultado ya no trae botones de acciones propios).
 11. **Given** un resultado en pantalla, **When** la persona mira el indicador de etapas, **Then**
     figura "Paso 2 de 3" con "Revisar" como etapa actual y "Subir plan" como completada; mientras se
     elige o analiza el archivo, o ante un error, la etapa actual es "Subir plan" (paso 1 de 3).
@@ -205,8 +205,8 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   MUST mostrarse como "sin dato".
 - **FR-012**: La pantalla MUST indicar con claridad que el resultado es solo para revisar y todavía
   no se guarda.
-- **FR-013**: La pantalla MUST ofrecer, junto al resultado, las acciones "Cargar otro archivo"
-  (vuelve a elegir un archivo desde cero) y "Volver al inicio".
+- **FR-013**: El resultado NO ofrece botones de acciones propios ("Cargar otro archivo" y "Volver al
+  inicio" se quitaron a pedido): se sale con el "← Volver" de la barra superior, que lleva al inicio.
 - **FR-014**: Ante un error, la pantalla MUST mostrar un mensaje amable y distinto para cada causa:
   archivo que no es PDF ni Excel válido, archivo vacío, archivo que supera el tamaño máximo,
   ninguna materia encontrada, y servicio no disponible o sin conexión.
@@ -259,8 +259,9 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
 - **FR-030**: Cuando el análisis falla, la pantalla MUST mostrar una tarjeta de error centrada (ícono,
   título propio de la causa, explicación y acciones) en lugar del área de carga: "Probar con otro
   archivo" abre el selector y, solo con servicio no disponible, se suma "Reintentar". Si el archivo se
-  leyó pero no tiene materias, MUST ofrecer además "Cargar materias a mano"; esa carga todavía no
-  existe, así que el botón se muestra deshabilitado con el aviso "próximamente".
+  leyó pero no tiene materias, MUST explicar las causas posibles (archivo escaneado como imagen,
+  formato muy distinto o que no sea un plan de estudios). Cargar las materias a mano queda fuera de
+  alcance: se evaluó y se descartó.
 - **FR-026**: El área de carga MUST poder activarse con un toque o clic en cualquier punto de ella,
   además del botón "Elegir archivo", y MUST mostrar un ícono de subida y los formatos y el tamaño
   máximo aceptados.
@@ -321,7 +322,7 @@ recorrerla con teclado, medir contrastes y buscar el nombre y el legajo de la pe
   facultad; se ajustaron para mencionar también el Excel. Si el menú cambia, se actualiza el texto.
 - La etapa "Listo" del indicador es un marcador del flujo completo: hoy no es alcanzable porque
   confirmar y guardar la carrera están fuera de alcance.
-- "Volver al inicio" lleva a la pantalla de inicio.
+- El "← Volver" de la barra superior lleva a la pantalla de inicio.
 - Fuera de alcance: guardar la carrera, corregir o completar los datos del resultado, confirmar el
   plan, marcar materias aprobadas, filtrar módulos de otras propuestas, generar opciones de cursada,
   el plan de ejemplo y cuentas o sesión.

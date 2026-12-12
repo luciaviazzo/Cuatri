@@ -49,16 +49,14 @@ describe('ErrorMessage', () => {
     ).toBeInTheDocument()
   })
 
-  it('sin materias detectadas ofrece "Cargar materias a mano", todavía no disponible', () => {
-    render(<ErrorMessage code="no_subjects_found" canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />)
-    const manual = screen.getByRole('button', { name: 'Cargar materias a mano' })
-    expect(manual).toBeDisabled()
-    expect(manual).toHaveAccessibleDescription('Cargar a mano estará disponible próximamente.')
-  })
-
-  it('con otras causas no ofrece cargar a mano', () => {
-    render(<ErrorMessage code="invalid_file" canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />)
-    expect(screen.queryByRole('button', { name: 'Cargar materias a mano' })).not.toBeInTheDocument()
+  it('ninguna causa ofrece cargar a mano: solo se puede probar con otro archivo', () => {
+    for (const code of codes) {
+      const { unmount } = render(
+        <ErrorMessage code={code} canRetry={false} onChooseOther={() => {}} onRetry={() => {}} />,
+      )
+      expect(screen.queryByRole('button', { name: /a mano/ })).not.toBeInTheDocument()
+      unmount()
+    }
   })
 
   it('no muestra detalles técnicos', () => {
